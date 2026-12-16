@@ -1,0 +1,32 @@
+[project]
+name = "custom-machine-learning-blocks"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "haberbergerjames", email = "haberbergerjames@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "ipywidgets>=8.1.9",
+    "matplotlib>=3.11.2",
+    "nflows>=0.14",
+    "numpy>=2.5.5",
+    "perceiver-pytorch>=0.11.0",
+    "polars>=2.2.0",
+    "pyro-ppl>=1.9.2",
+    "pytest>=9.2.0",
+    "seaborn>=0.13.2",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+    "umap-learn>=0.6.0",
+    "zarr>=3.4.2",
+]
+
+[project.scripts]
+custom-machine-learning-blocks = "custom_machine_learning_blocks:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"

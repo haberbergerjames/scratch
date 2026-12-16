@@ -1,0 +1,17 @@
+Device: cuda (NVIDIA L4)
+Precision: amp torch.bfloat16 | Effective batch=256 (micro=24, accum=11) | K=100 (chunk=25) | Random token budget=1536 (keep_prob=0.75)
+Loaded CSR dataset in 0.8s: train=80,971, val=11,150, test=11,150 | genes=36,518, guides=6,813, batches=56, cell_lines=24
+Model parameters: 35,176,586 (main=35,128,658, FairGNN batch_adv=47,928) | adv_mode=maxent, lambda_adv=250.0
+* Trackio project initialized: count-base-model
+* Trackio metrics logged to: /content/runs/count_base_rope_flow_fairgnn/.trackio
+* View dashboard by running in your terminal:
+[1m[38;5;208mtrackio show --project "count-base-model"[0m
+* or by running in Python: trackio.show(project="count-base-model")
+* Created new run: count_base_rope_flow_fairgnn_b256
+Trackio initialized -> /content/runs/count_base_rope_flow_fairgnn/.trackio (project=count-base-model, run=count_base_rope_flow_fairgnn_b256)
+[1m[38;5;208m* Trackio UI launched at: https://9490e1c05348610421.gradio.live/?project=count-base-model[0m
+
+* Trackio dashboard opened in browser with write access at: https://9490e1c05348610421.gradio.live?project=count-base-model&write_token=kUUbgliMGYNOe7X12UgDucGMYDCmB5g5ZsRGelfAfj4
+* Only share this write_token with trusted users, as it allows them to write logs, rename/delete runs, and connect MCP tools.
+Ep 01/10 | Step 0001/150 | loss=70015.3 | base_rec=-35007.2 | guide_rec=-35008.0 (Δ=-0.8) | KL=0.000 | bAdv=4.12(0.0%,H=3.96) | lr=1.33e-06 | vram=8.9GB
+Ep 01/10 | Step 0005/150 | loss=71334.6 | base_rec=-35667.3 | guide_rec=-35667.3 (Δ=-0.0) | KL=0.000 | bAdv=4.04(2.0%,H=3.98) | lr=4.00e-06 | vram=9.1GB
