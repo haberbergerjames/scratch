@@ -1,0 +1,197 @@
+Device: cuda (Tesla T4)
+Precision: amp torch.float16 | Effective batch=128 (micro=16, accum=8) | K=100 (chunk=25) | Random token budget=1536 (keep_prob=0.8)
+Loaded CSR dataset in 10.2s: train=80,971, val=11,150, test=11,150 | genes=36,518, guides=6,813, batches=56, cell_lines=24
+Model parameters: 37,282,186 (main=37,234,258, FairGNN batch_adv=47,928) | adv_mode=maxent, lambda_adv=0.5
+* Trackio project initialized: count-base-model
+* Trackio metrics logged to: /content/runs/count_base_spline_flow_fairgnn/.trackio
+* View dashboard by running in your terminal:
+[1m[38;5;208mtrackio show --project "count-base-model"[0m
+* or by running in Python: trackio.show(project="count-base-model")
+* Created new run: count_base_spline_flow_fairgnn_b128
+Trackio initialized -> /content/runs/count_base_spline_flow_fairgnn/.trackio (project=count-base-model, run=count_base_spline_flow_fairgnn_b128)
+[1m[38;5;208m* Trackio UI launched at: https://58e0447462e592235a.gradio.live/?project=count-base-model[0m
+
+* Trackio dashboard opened in browser with write access at: https://58e0447462e592235a.gradio.live?project=count-base-model&write_token=zhiGCRXvMM75DMMtyZ10rYpoZjclCXNEVkkwMk78aA4
+* Only share this write_token with trusted users, as it allows them to write logs, rename/delete runs, and connect MCP tools.
+Ep 01/8 | Step 0001/80 | loss=1.9468 | base_rec=-0.9733 | guide_rec=-0.9733 (Δ=+0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00022 (raw=8.1) | bAdv=4.10(2.3%,H=3.97) | lr=2.50e-06 | vram=2.3GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797438283.087273   27540 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797438289.631986   27540 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Ep 01/8 | Step 0005/80 | loss=1.8840 | base_rec=-0.9419 | guide_rec=-0.9419 (Δ=+0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00022 (raw=8.1) | bAdv=3.97(2.3%,H=3.98) | lr=7.50e-06 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00001.png in 165.1s
+Ep 01/8 | Step 0010/80 | loss=1.9663 | base_rec=-0.9830 | guide_rec=-0.9830 (Δ=-0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00023 (raw=8.4) | bAdv=3.99(3.9%,H=3.98) | lr=1.38e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00010.png in 55.4s
+Ep 01/8 | Step 0015/80 | loss=1.9218 | base_rec=-0.9608 | guide_rec=-0.9608 (Δ=+0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00023 (raw=8.3) | bAdv=3.93(3.9%,H=3.97) | lr=2.00e-05 | vram=2.6GB
+Ep 01/8 | Step 0020/80 | loss=1.9817 | base_rec=-0.9907 | guide_rec=-0.9907 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00022 (raw=8.0) | bAdv=3.91(6.2%,H=3.95) | lr=2.63e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00020.png in 52.9s
+Ep 01/8 | Step 0025/80 | loss=1.9271 | base_rec=-0.9634 | guide_rec=-0.9634 (Δ=-0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00027 (raw=9.8) | bAdv=3.91(1.6%,H=3.94) | lr=3.25e-05 | vram=2.6GB
+Ep 01/8 | Step 0030/80 | loss=1.9487 | base_rec=-0.9742 | guide_rec=-0.9742 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00022 (raw=8.0) | bAdv=3.99(3.1%,H=3.93) | lr=3.87e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00030.png in 57.6s
+Ep 01/8 | Step 0035/80 | loss=1.8741 | base_rec=-0.9370 | guide_rec=-0.9370 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00022 (raw=7.9) | bAdv=3.88(3.9%,H=3.92) | lr=4.50e-05 | vram=2.6GB
+Ep 01/8 | Step 0040/80 | loss=1.8991 | base_rec=-0.9494 | guide_rec=-0.9494 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00022 (raw=8.1) | bAdv=3.90(4.7%,H=3.92) | lr=5.12e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00040.png in 57.2s
+Ep 01/8 | Step 0045/80 | loss=1.9553 | base_rec=-0.9775 | guide_rec=-0.9775 (Δ=-0.00002) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00025 (raw=9.0) | bAdv=3.92(2.3%,H=3.93) | lr=5.75e-05 | vram=2.6GB
+Ep 01/8 | Step 0050/80 | loss=1.9197 | base_rec=-0.9598 | guide_rec=-0.9597 (Δ=+0.00008) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00027 (raw=9.9) | bAdv=3.89(1.6%,H=3.94) | lr=6.38e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00050.png in 58.1s
+Ep 01/8 | Step 0055/80 | loss=1.9142 | base_rec=-0.9569 | guide_rec=-0.9569 (Δ=-0.00002) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00032 (raw=11.7) | bAdv=3.94(2.3%,H=3.96) | lr=7.00e-05 | vram=2.6GB
+Ep 01/8 | Step 0060/80 | loss=1.8125 | base_rec=-0.9060 | guide_rec=-0.9061 (Δ=-0.00006) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00044 (raw=15.9) | bAdv=3.91(2.3%,H=3.96) | lr=7.62e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00060.png in 57.7s
+Ep 01/8 | Step 0065/80 | loss=1.7268 | base_rec=-0.8631 | guide_rec=-0.8629 (Δ=+0.00016) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00075 (raw=27.5) | bAdv=3.92(5.5%,H=3.96) | lr=8.25e-05 | vram=2.6GB
+Ep 01/8 | Step 0070/80 | loss=1.5241 | base_rec=-0.7612 | guide_rec=-0.7611 (Δ=+0.00005) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00182 (raw=66.4) | bAdv=3.90(1.6%,H=3.94) | lr=8.88e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00070.png in 58.7s
+Ep 01/8 | Step 0075/80 | loss=1.2810 | base_rec=-0.6380 | guide_rec=-0.6382 (Δ=-0.00023) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00486 (raw=177.5) | bAdv=3.89(3.1%,H=3.90) | lr=9.50e-05 | vram=2.6GB
+Ep 01/8 | Step 0080/80 | loss=1.1680 | base_rec=-0.5791 | guide_rec=-0.5790 (Δ=+0.00007) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00997 (raw=364.1) | bAdv=3.90(1.6%,H=3.90) | lr=1.00e-04 | vram=2.6GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00080.png in 55.7s
+[snapshot] Saved /content/runs/count_base_spline_flow_fairgnn/snapshots/snapshot_ep01.png (CLS kNN Batch=2.4%, Cell_Line=6.3%)
+====================================================================================================
+Epoch 01/8 (1323.2s, 7.7 cells/s)
+  TRAIN | loss=1.8013 | base_rec=-0.9002 | guide_rec=-0.9001 (Δ=+0.00000) | kl/G=0.00000 (0.00) | kl_b/G=0.00102 (37.3) | bAdv=3.933 (2.7%, H=3.94)
+  VAL   | loss=1.1568 | base_rec=-0.5732 (r=0.662, nz_mae=0.564) | guide_rec=-0.5732 (r=0.662, Δ=+0.00001) | kl/G=0.00000 (0.00) | kl_b/G=0.01049 (383.2)
+  VAL FairGNN CLS | c_base bAdv=3.888 (3.3%, H=3.90) | c_guided bAdv=3.888 (3.3%, H=3.90)
+====================================================================================================
+Ep 02/8 | Step 0001/80 | loss=1.1841 | base_rec=-0.5868 | guide_rec=-0.5868 (Δ=-0.00009) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.01048 (raw=382.8) | bAdv=3.91(5.5%,H=3.90) | lr=1.00e-04 | vram=2.6GB
+Ep 02/8 | Step 0005/80 | loss=1.0974 | base_rec=-0.5439 | guide_rec=-0.5439 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00965 (raw=352.4) | bAdv=3.89(4.7%,H=3.92) | lr=1.00e-04 | vram=2.6GB
+Ep 02/8 | Step 0010/80 | loss=1.0240 | base_rec=-0.5089 | guide_rec=-0.5088 (Δ=+0.00006) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00632 (raw=230.7) | bAdv=3.91(4.7%,H=3.95) | lr=9.99e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00090.png in 57.6s
+Ep 02/8 | Step 0015/80 | loss=1.0201 | base_rec=-0.5076 | guide_rec=-0.5075 (Δ=+0.00014) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00494 (raw=180.4) | bAdv=3.93(3.1%,H=3.96) | lr=9.98e-05 | vram=2.6GB
+Ep 02/8 | Step 0020/80 | loss=0.9889 | base_rec=-0.4916 | guide_rec=-0.4916 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00578 (raw=211.0) | bAdv=3.88(4.7%,H=3.94) | lr=9.97e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00100.png in 58.3s
+Ep 02/8 | Step 0025/80 | loss=0.9708 | base_rec=-0.4822 | guide_rec=-0.4821 (Δ=+0.00002) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00649 (raw=237.0) | bAdv=3.91(4.7%,H=3.92) | lr=9.95e-05 | vram=2.6GB
+Ep 02/8 | Step 0030/80 | loss=0.9442 | base_rec=-0.4692 | guide_rec=-0.4692 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00583 (raw=212.9) | bAdv=3.93(3.9%,H=3.92) | lr=9.93e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00110.png in 56.1s
+Ep 02/8 | Step 0035/80 | loss=0.9623 | base_rec=-0.4788 | guide_rec=-0.4788 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00463 (raw=169.0) | bAdv=3.92(1.6%,H=3.93) | lr=9.91e-05 | vram=2.6GB
+Ep 02/8 | Step 0040/80 | loss=0.9425 | base_rec=-0.4691 | guide_rec=-0.4690 (Δ=+0.00012) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00442 (raw=161.5) | bAdv=3.89(3.1%,H=3.93) | lr=9.88e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00120.png in 59.7s
+Ep 02/8 | Step 0045/80 | loss=0.9427 | base_rec=-0.4689 | guide_rec=-0.4689 (Δ=-0.00002) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00481 (raw=175.7) | bAdv=3.88(6.2%,H=3.93) | lr=9.85e-05 | vram=2.6GB
+Ep 02/8 | Step 0050/80 | loss=0.9613 | base_rec=-0.4785 | guide_rec=-0.4785 (Δ=-0.00005) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00428 (raw=156.4) | bAdv=3.92(3.9%,H=3.94) | lr=9.81e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00130.png in 60.4s
+Ep 02/8 | Step 0055/80 | loss=0.9099 | base_rec=-0.4530 | guide_rec=-0.4530 (Δ=+0.00003) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00388 (raw=141.8) | bAdv=3.86(3.1%,H=3.95) | lr=9.78e-05 | vram=2.6GB
+Ep 02/8 | Step 0060/80 | loss=0.9041 | base_rec=-0.4500 | guide_rec=-0.4501 (Δ=-0.00003) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00396 (raw=144.6) | bAdv=3.90(3.1%,H=3.96) | lr=9.73e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00140.png in 57.9s
+Ep 02/8 | Step 0065/80 | loss=0.9152 | base_rec=-0.4556 | guide_rec=-0.4556 (Δ=-0.00005) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00396 (raw=144.6) | bAdv=3.91(3.9%,H=3.96) | lr=9.69e-05 | vram=2.6GB
+Ep 02/8 | Step 0070/80 | loss=0.9003 | base_rec=-0.4484 | guide_rec=-0.4482 (Δ=+0.00019) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00367 (raw=133.9) | bAdv=3.92(4.7%,H=3.96) | lr=9.64e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00150.png in 55.8s
+Ep 02/8 | Step 0075/80 | loss=0.9162 | base_rec=-0.4562 | guide_rec=-0.4562 (Δ=+0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00379 (raw=138.6) | bAdv=3.96(3.1%,H=3.96) | lr=9.59e-05 | vram=2.6GB
+Ep 02/8 | Step 0080/80 | loss=0.9172 | base_rec=-0.4568 | guide_rec=-0.4569 (Δ=-0.00011) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00360 (raw=131.4) | bAdv=3.88(2.3%,H=3.96) | lr=9.53e-05 | vram=2.6GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00160.png in 60.1s
+[snapshot] Saved /content/runs/count_base_spline_flow_fairgnn/snapshots/snapshot_ep02.png (CLS kNN Batch=2.4%, Cell_Line=6.5%)
+====================================================================================================
+Epoch 02/8 (1283.9s, 8.0 cells/s)
+  TRAIN | loss=0.9724 | base_rec=-0.4836 | guide_rec=-0.4836 (Δ=+0.00001) | kl/G=0.00000 (0.00) | kl_b/G=0.00517 (188.9) | bAdv=3.925 (3.2%, H=3.94)
+  VAL   | loss=0.9194 | base_rec=-0.4579 (r=0.809, nz_mae=0.454) | guide_rec=-0.4578 (r=0.809, Δ=+0.00005) | kl/G=0.00000 (0.00) | kl_b/G=0.00364 (132.9)
+  VAL FairGNN CLS | c_base bAdv=3.929 (3.8%, H=3.96) | c_guided bAdv=3.929 (3.8%, H=3.96)
+====================================================================================================
+Ep 03/8 | Step 0001/80 | loss=0.9183 | base_rec=-0.4573 | guide_rec=-0.4573 (Δ=-0.00005) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00365 (raw=133.3) | bAdv=3.93(3.1%,H=3.96) | lr=9.52e-05 | vram=2.6GB
+Ep 03/8 | Step 0005/80 | loss=0.9103 | base_rec=-0.4533 | guide_rec=-0.4533 (Δ=-0.00007) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00369 (raw=134.9) | bAdv=3.97(3.9%,H=3.96) | lr=9.47e-05 | vram=2.6GB
+Ep 03/8 | Step 0010/80 | loss=0.8953 | base_rec=-0.4458 | guide_rec=-0.4457 (Δ=+0.00009) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00369 (raw=134.8) | bAdv=3.91(2.3%,H=3.96) | lr=9.41e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00170.png in 57.2s
+Ep 03/8 | Step 0015/80 | loss=0.8970 | base_rec=-0.4466 | guide_rec=-0.4465 (Δ=+0.00008) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00389 (raw=142.0) | bAdv=3.88(3.9%,H=3.95) | lr=9.34e-05 | vram=2.6GB
+Ep 03/8 | Step 0020/80 | loss=0.9221 | base_rec=-0.4589 | guide_rec=-0.4590 (Δ=-0.00005) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00415 (raw=151.4) | bAdv=3.95(2.3%,H=3.94) | lr=9.27e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00180.png in 54.4s
+Ep 03/8 | Step 0025/80 | loss=0.9138 | base_rec=-0.4547 | guide_rec=-0.4548 (Δ=-0.00006) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00432 (raw=157.8) | bAdv=3.89(3.9%,H=3.94) | lr=9.20e-05 | vram=2.6GB
+Ep 03/8 | Step 0030/80 | loss=0.9146 | base_rec=-0.4551 | guide_rec=-0.4552 (Δ=-0.00009) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00439 (raw=160.4) | bAdv=3.91(0.8%,H=3.93) | lr=9.12e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00190.png in 56.3s
+Ep 03/8 | Step 0035/80 | loss=0.9108 | base_rec=-0.4533 | guide_rec=-0.4532 (Δ=+0.00004) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00432 (raw=157.7) | bAdv=3.91(5.5%,H=3.93) | lr=9.05e-05 | vram=2.6GB
+Ep 03/8 | Step 0040/80 | loss=0.9218 | base_rec=-0.4587 | guide_rec=-0.4587 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00442 (raw=161.5) | bAdv=3.90(4.7%,H=3.94) | lr=8.96e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00200.png in 62.0s
+Ep 03/8 | Step 0045/80 | loss=0.8903 | base_rec=-0.4427 | guide_rec=-0.4427 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00496 (raw=181.1) | bAdv=3.86(1.6%,H=3.94) | lr=8.88e-05 | vram=2.6GB
+Ep 03/8 | Step 0050/80 | loss=0.8925 | base_rec=-0.4437 | guide_rec=-0.4437 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00504 (raw=184.2) | bAdv=3.91(3.9%,H=3.93) | lr=8.79e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00210.png in 57.8s
+Ep 03/8 | Step 0055/80 | loss=0.8943 | base_rec=-0.4448 | guide_rec=-0.4448 (Δ=-0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00471 (raw=171.9) | bAdv=3.91(3.1%,H=3.92) | lr=8.70e-05 | vram=2.6GB
+Ep 03/8 | Step 0060/80 | loss=0.9258 | base_rec=-0.4606 | guide_rec=-0.4604 (Δ=+0.00018) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00473 (raw=172.7) | bAdv=3.98(2.3%,H=3.92) | lr=8.61e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00220.png in 56.5s
+Ep 03/8 | Step 0065/80 | loss=0.9163 | base_rec=-0.4560 | guide_rec=-0.4561 (Δ=-0.00010) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00425 (raw=155.2) | bAdv=3.94(4.7%,H=3.93) | lr=8.51e-05 | vram=2.6GB
+Ep 03/8 | Step 0070/80 | loss=0.9067 | base_rec=-0.4512 | guide_rec=-0.4512 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00433 (raw=158.2) | bAdv=3.94(1.6%,H=3.95) | lr=8.42e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00230.png in 56.0s
+Ep 03/8 | Step 0075/80 | loss=0.9093 | base_rec=-0.4527 | guide_rec=-0.4526 (Δ=+0.00013) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00400 (raw=146.1) | bAdv=3.99(2.3%,H=3.96) | lr=8.31e-05 | vram=2.6GB
+Ep 03/8 | Step 0080/80 | loss=0.9057 | base_rec=-0.4509 | guide_rec=-0.4508 (Δ=+0.00014) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00399 (raw=145.6) | bAdv=3.94(3.9%,H=3.95) | lr=8.21e-05 | vram=2.6GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00240.png in 58.7s
+[snapshot] Saved /content/runs/count_base_spline_flow_fairgnn/snapshots/snapshot_ep03.png (CLS kNN Batch=2.3%, Cell_Line=6.6%)
+====================================================================================================
+Epoch 03/8 (1276.5s, 8.0 cells/s)
+  TRAIN | loss=0.9082 | base_rec=-0.4520 | guide_rec=-0.4520 (Δ=+0.00002) | kl/G=0.00000 (0.00) | kl_b/G=0.00410 (149.8) | bAdv=3.926 (3.1%, H=3.94)
+  VAL   | loss=0.9006 | base_rec=-0.4481 (r=0.832, nz_mae=0.432) | guide_rec=-0.4481 (r=0.832, Δ=-0.00003) | kl/G=0.00000 (0.00) | kl_b/G=0.00445 (162.7)
+  VAL FairGNN CLS | c_base bAdv=3.922 (3.5%, H=3.94) | c_guided bAdv=3.922 (3.5%, H=3.94)
+====================================================================================================
+Ep 04/8 | Step 0001/80 | loss=0.8927 | base_rec=-0.4441 | guide_rec=-0.4441 (Δ=-0.00003) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00450 (raw=164.3) | bAdv=3.94(4.7%,H=3.94) | lr=8.19e-05 | vram=2.6GB
+Ep 04/8 | Step 0005/80 | loss=0.9035 | base_rec=-0.4497 | guide_rec=-0.4497 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00411 (raw=150.2) | bAdv=3.90(4.7%,H=3.94) | lr=8.11e-05 | vram=2.6GB
+Ep 04/8 | Step 0010/80 | loss=0.8800 | base_rec=-0.4379 | guide_rec=-0.4379 (Δ=+0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00420 (raw=153.3) | bAdv=3.88(0.0%,H=3.94) | lr=8.00e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00250.png in 60.0s
+Ep 04/8 | Step 0015/80 | loss=0.9258 | base_rec=-0.4608 | guide_rec=-0.4609 (Δ=-0.00011) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00403 (raw=147.1) | bAdv=3.84(2.3%,H=3.94) | lr=7.89e-05 | vram=2.6GB
+Ep 04/8 | Step 0020/80 | loss=0.8988 | base_rec=-0.4472 | guide_rec=-0.4472 (Δ=-0.00006) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00437 (raw=159.7) | bAdv=3.85(1.6%,H=3.93) | lr=7.78e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00260.png in 56.0s
+Ep 04/8 | Step 0025/80 | loss=0.8936 | base_rec=-0.4446 | guide_rec=-0.4447 (Δ=-0.00007) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00433 (raw=158.2) | bAdv=3.92(3.1%,H=3.92) | lr=7.66e-05 | vram=2.6GB
+Ep 04/8 | Step 0030/80 | loss=0.8887 | base_rec=-0.4421 | guide_rec=-0.4420 (Δ=+0.00006) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00469 (raw=171.2) | bAdv=3.86(4.7%,H=3.93) | lr=7.55e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00270.png in 56.7s
+Ep 04/8 | Step 0035/80 | loss=0.9142 | base_rec=-0.4547 | guide_rec=-0.4548 (Δ=-0.00012) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00471 (raw=171.8) | bAdv=3.93(3.1%,H=3.94) | lr=7.43e-05 | vram=2.6GB
+Ep 04/8 | Step 0040/80 | loss=0.8918 | base_rec=-0.4435 | guide_rec=-0.4436 (Δ=-0.00007) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00471 (raw=172.0) | bAdv=3.97(3.1%,H=3.94) | lr=7.31e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00280.png in 57.6s
+Ep 04/8 | Step 0045/80 | loss=0.8913 | base_rec=-0.4428 | guide_rec=-0.4428 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00560 (raw=204.5) | bAdv=3.94(3.1%,H=3.94) | lr=7.19e-05 | vram=2.6GB
+Ep 04/8 | Step 0050/80 | loss=0.9136 | base_rec=-0.4538 | guide_rec=-0.4538 (Δ=-0.00005) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00600 (raw=219.0) | bAdv=3.91(5.5%,H=3.93) | lr=7.07e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00290.png in 59.8s
+Ep 04/8 | Step 0055/80 | loss=0.9044 | base_rec=-0.4493 | guide_rec=-0.4493 (Δ=-0.00005) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00576 (raw=210.5) | bAdv=3.91(4.7%,H=3.92) | lr=6.94e-05 | vram=2.6GB
+Ep 04/8 | Step 0060/80 | loss=0.9104 | base_rec=-0.4525 | guide_rec=-0.4524 (Δ=+0.00013) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00551 (raw=201.4) | bAdv=3.90(1.6%,H=3.93) | lr=6.82e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00300.png in 57.1s
+Ep 04/8 | Step 0065/80 | loss=0.9234 | base_rec=-0.4589 | guide_rec=-0.4591 (Δ=-0.00017) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00542 (raw=198.1) | bAdv=3.94(3.9%,H=3.95) | lr=6.69e-05 | vram=2.6GB
+Ep 04/8 | Step 0070/80 | loss=0.8918 | base_rec=-0.4432 | guide_rec=-0.4432 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00530 (raw=193.5) | bAdv=3.93(0.8%,H=3.96) | lr=6.56e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00310.png in 56.4s
+Ep 04/8 | Step 0075/80 | loss=0.8752 | base_rec=-0.4352 | guide_rec=-0.4351 (Δ=+0.00002) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00490 (raw=178.9) | bAdv=3.95(2.3%,H=3.95) | lr=6.44e-05 | vram=2.6GB
+Ep 04/8 | Step 0080/80 | loss=0.9133 | base_rec=-0.4540 | guide_rec=-0.4539 (Δ=+0.00010) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00539 (raw=196.7) | bAdv=3.94(2.3%,H=3.95) | lr=6.31e-05 | vram=2.6GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00320.png in 59.3s
+[snapshot] Saved /content/runs/count_base_spline_flow_fairgnn/snapshots/snapshot_ep04.png (CLS kNN Batch=2.4%, Cell_Line=6.4%)
+====================================================================================================
+Epoch 04/8 (1279.8s, 8.0 cells/s)
+  TRAIN | loss=0.9001 | base_rec=-0.4476 | guide_rec=-0.4476 (Δ=-0.00002) | kl/G=0.00000 (0.00) | kl_b/G=0.00486 (177.6) | bAdv=3.915 (3.0%, H=3.94)
+  VAL   | loss=0.8978 | base_rec=-0.4465 (r=0.841, nz_mae=0.422) | guide_rec=-0.4464 (r=0.841, Δ=+0.00004) | kl/G=0.00000 (0.00) | kl_b/G=0.00496 (181.0)
+  VAL FairGNN CLS | c_base bAdv=3.907 (3.5%, H=3.95) | c_guided bAdv=3.907 (3.5%, H=3.95)
+====================================================================================================
+Ep 05/8 | Step 0001/80 | loss=0.8996 | base_rec=-0.4474 | guide_rec=-0.4473 (Δ=+0.00011) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00503 (raw=183.8) | bAdv=3.98(0.8%,H=3.95) | lr=6.28e-05 | vram=2.6GB
+Ep 05/8 | Step 0005/80 | loss=0.8712 | base_rec=-0.4328 | guide_rec=-0.4327 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00573 (raw=209.2) | bAdv=3.94(2.3%,H=3.96) | lr=6.18e-05 | vram=2.6GB
+Ep 05/8 | Step 0010/80 | loss=0.9178 | base_rec=-0.4562 | guide_rec=-0.4561 (Δ=+0.00012) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00552 (raw=201.4) | bAdv=3.95(3.9%,H=3.96) | lr=6.05e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00330.png in 55.7s
+Ep 05/8 | Step 0015/80 | loss=0.8885 | base_rec=-0.4417 | guide_rec=-0.4416 (Δ=+0.00013) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00527 (raw=192.4) | bAdv=3.93(1.6%,H=3.95) | lr=5.91e-05 | vram=2.6GB
+Ep 05/8 | Step 0020/80 | loss=0.8956 | base_rec=-0.4450 | guide_rec=-0.4451 (Δ=-0.00015) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00548 (raw=200.1) | bAdv=3.87(1.6%,H=3.94) | lr=5.78e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00340.png in 59.2s
+Ep 05/8 | Step 0025/80 | loss=0.9094 | base_rec=-0.4520 | guide_rec=-0.4522 (Δ=-0.00019) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00518 (raw=189.0) | bAdv=3.90(1.6%,H=3.94) | lr=5.65e-05 | vram=2.6GB
+Ep 05/8 | Step 0030/80 | loss=0.8977 | base_rec=-0.4462 | guide_rec=-0.4462 (Δ=-0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00520 (raw=190.0) | bAdv=3.88(2.3%,H=3.93) | lr=5.52e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00350.png in 57.2s
+Ep 05/8 | Step 0035/80 | loss=0.8935 | base_rec=-0.4442 | guide_rec=-0.4441 (Δ=+0.00008) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00515 (raw=188.0) | bAdv=3.89(4.7%,H=3.92) | lr=5.38e-05 | vram=2.6GB
+Ep 05/8 | Step 0040/80 | loss=0.9196 | base_rec=-0.4572 | guide_rec=-0.4572 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00524 (raw=191.5) | bAdv=3.94(9.4%,H=3.93) | lr=5.25e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00360.png in 56.9s
+Ep 05/8 | Step 0045/80 | loss=0.8645 | base_rec=-0.4297 | guide_rec=-0.4297 (Δ=-0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00509 (raw=185.8) | bAdv=3.88(3.1%,H=3.94) | lr=5.12e-05 | vram=2.6GB
+Ep 05/8 | Step 0050/80 | loss=0.9012 | base_rec=-0.4478 | guide_rec=-0.4479 (Δ=-0.00009) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00556 (raw=203.1) | bAdv=3.91(3.9%,H=3.93) | lr=4.98e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00370.png in 59.2s
+Ep 05/8 | Step 0055/80 | loss=0.8803 | base_rec=-0.4376 | guide_rec=-0.4377 (Δ=-0.00008) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00498 (raw=181.8) | bAdv=3.90(3.9%,H=3.90) | lr=4.85e-05 | vram=2.6GB
+Ep 05/8 | Step 0060/80 | loss=0.9066 | base_rec=-0.4505 | guide_rec=-0.4505 (Δ=-0.00002) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00561 (raw=204.9) | bAdv=3.98(5.5%,H=3.90) | lr=4.72e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00380.png in 57.2s
+Ep 05/8 | Step 0065/80 | loss=0.8784 | base_rec=-0.4368 | guide_rec=-0.4367 (Δ=+0.00007) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00497 (raw=181.3) | bAdv=3.92(3.1%,H=3.91) | lr=4.59e-05 | vram=2.6GB
+Ep 05/8 | Step 0070/80 | loss=0.8912 | base_rec=-0.4428 | guide_rec=-0.4428 (Δ=-0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00558 (raw=203.8) | bAdv=3.88(7.8%,H=3.90) | lr=4.45e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00390.png in 57.8s
+Ep 05/8 | Step 0075/80 | loss=0.8730 | base_rec=-0.4340 | guide_rec=-0.4340 (Δ=+0.00001) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00497 (raw=181.6) | bAdv=3.89(1.6%,H=3.89) | lr=4.32e-05 | vram=2.6GB
+Ep 05/8 | Step 0080/80 | loss=0.8881 | base_rec=-0.4413 | guide_rec=-0.4412 (Δ=+0.00007) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00564 (raw=206.1) | bAdv=3.92(7.8%,H=3.89) | lr=4.19e-05 | vram=2.6GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[snapshot] Saved /content/runs/count_base_spline_flow_fairgnn/snapshots/snapshot_ep05.png (CLS kNN Batch=2.4%, Cell_Line=6.1%)
+====================================================================================================
+Epoch 05/8 (1278.9s, 8.0 cells/s)
+  TRAIN | loss=0.8898 | base_rec=-0.4422 | guide_rec=-0.4422 (Δ=-0.00000) | kl/G=0.00000 (0.00) | kl_b/G=0.00531 (193.8) | bAdv=3.913 (3.5%, H=3.93)
+  VAL   | loss=0.8903 | base_rec=-0.4422 (r=0.846, nz_mae=0.421) | guide_rec=-0.4423 (r=0.846, Δ=-0.00002) | kl/G=0.00000 (0.00) | kl_b/G=0.00582 (212.6)
+  VAL FairGNN CLS | c_base bAdv=3.898 (3.5%, H=3.89) | c_guided bAdv=3.898 (3.5%, H=3.89)
+====================================================================================================
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00400.png in 61.5s
+Ep 06/8 | Step 0001/80 | loss=0.8664 | base_rec=-0.4303 | guide_rec=-0.4302 (Δ=+0.00007) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00584 (raw=213.4) | bAdv=3.90(2.3%,H=3.89) | lr=4.17e-05 | vram=2.6GB
+Ep 06/8 | Step 0005/80 | loss=0.8813 | base_rec=-0.4380 | guide_rec=-0.4379 (Δ=+0.00003) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00540 (raw=197.1) | bAdv=3.93(4.7%,H=3.89) | lr=4.06e-05 | vram=2.6GB
+Ep 06/8 | Step 0010/80 | loss=0.8514 | base_rec=-0.4230 | guide_rec=-0.4230 (Δ=+0.00000) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00538 (raw=196.6) | bAdv=3.94(5.5%,H=3.90) | lr=3.94e-05 | vram=2.6GB
+[embed_umap] Saved /content/runs/count_base_spline_flow_fairgnn/embed_umaps/embed_umap_step00410.png in 57.2s
+Ep 06/8 | Step 0015/80 | loss=0.8985 | base_rec=-0.4464 | guide_rec=-0.4465 (Δ=-0.00013) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00567 (raw=207.2) | bAdv=3.98(2.3%,H=3.91) | lr=3.81e-05 | vram=2.6GB
+Ep 06/8 | Step 0020/80 | loss=0.9123 | base_rec=-0.4534 | guide_rec=-0.4533 (Δ=+0.00013) | kl/G=0.00000 (raw=0.00) | kl_b/G=0.00565 (raw=206.5) | bAdv=3.92(1.6%,H=3.93) | lr=3.68e-05 | vram=2.6GB
