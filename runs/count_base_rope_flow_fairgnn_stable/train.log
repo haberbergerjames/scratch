@@ -1,0 +1,204 @@
+Device: cuda (NVIDIA L4)
+Precision: amp torch.bfloat16 | Effective batch=256 (micro=32, accum=8) | K=100 (chunk=25) | Random token budget=1536 (keep_prob=0.75)
+Loaded CSR dataset in 0.9s: train=80,971, val=11,150, test=11,150 | genes=36,518, guides=6,813, batches=56, cell_lines=24
+Model parameters: 35,176,586 (main=35,128,658, FairGNN batch_adv=47,928) | adv_mode=maxent, lambda_adv=0.5
+* Trackio project initialized: count-base-model
+* Trackio metrics logged to: /content/runs/count_base_rope_flow_fairgnn_stable/.trackio
+* View dashboard by running in your terminal:
+[1m[38;5;208mtrackio show --project "count-base-model"[0m
+* or by running in Python: trackio.show(project="count-base-model")
+* Created new run: count_base_rope_flow_fairgnn_stable_b256
+Trackio initialized -> /content/runs/count_base_rope_flow_fairgnn_stable/.trackio (project=count-base-model, run=count_base_rope_flow_fairgnn_stable_b256)
+[1m[38;5;208m* Trackio UI launched at: https://ac849095f886424630.gradio.live/?project=count-base-model[0m
+
+* Trackio dashboard opened in browser with write access at: https://ac849095f886424630.gradio.live?project=count-base-model&write_token=4zMYifIA-vk8xvsuRVnu3pAYSK-3cdCDs_IeZsyU-GE
+* Only share this write_token with trusted users, as it allows them to write logs, rename/delete runs, and connect MCP tools.
+Ep 01/10 | Step 0001/150 | loss=1.3332 | base_rec=-0.9578 | guide_rec=-0.9578 (Δ=+0.00002) | KL=-0.0001 | bAdv=4.12(0.0%,H=3.96) | lr=1.33e-06 | vram=12.2GB
+Ep 01/10 | Step 0005/150 | loss=1.3477 | base_rec=-0.9760 | guide_rec=-0.9760 (Δ=+0.00001) | KL=0.0003 | bAdv=4.04(2.0%,H=3.98) | lr=4.00e-06 | vram=12.5GB
+Ep 01/10 | Step 0010/150 | loss=1.3503 | base_rec=-0.9803 | guide_rec=-0.9803 (Δ=-0.00001) | KL=0.0003 | bAdv=3.97(3.9%,H=3.97) | lr=7.33e-06 | vram=12.5GB
+Ep 01/10 | Step 0015/150 | loss=1.3477 | base_rec=-0.9764 | guide_rec=-0.9764 (Δ=+0.00003) | KL=-0.0000 | bAdv=3.98(3.1%,H=3.96) | lr=1.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0020/150 | loss=1.3406 | base_rec=-0.9660 | guide_rec=-0.9660 (Δ=+0.00001) | KL=0.0000 | bAdv=3.92(2.3%,H=3.94) | lr=1.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0025/150 | loss=1.3521 | base_rec=-0.9797 | guide_rec=-0.9797 (Δ=+0.00000) | KL=0.0002 | bAdv=3.92(1.6%,H=3.93) | lr=1.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0030/150 | loss=1.3389 | base_rec=-0.9634 | guide_rec=-0.9634 (Δ=-0.00002) | KL=0.0002 | bAdv=3.88(5.1%,H=3.92) | lr=2.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0035/150 | loss=1.3261 | base_rec=-0.9527 | guide_rec=-0.9527 (Δ=-0.00002) | KL=0.0002 | bAdv=3.88(3.1%,H=3.92) | lr=2.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0040/150 | loss=1.3109 | base_rec=-0.9370 | guide_rec=-0.9369 (Δ=+0.00002) | KL=-0.0000 | bAdv=3.91(3.1%,H=3.91) | lr=2.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0045/150 | loss=1.2993 | base_rec=-0.9284 | guide_rec=-0.9284 (Δ=-0.00001) | KL=0.0003 | bAdv=3.89(2.0%,H=3.91) | lr=3.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0050/150 | loss=1.3144 | base_rec=-0.9437 | guide_rec=-0.9438 (Δ=-0.00009) | KL=0.0001 | bAdv=3.90(2.3%,H=3.91) | lr=3.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0055/150 | loss=1.2965 | base_rec=-0.9237 | guide_rec=-0.9236 (Δ=+0.00009) | KL=0.0000 | bAdv=3.90(2.3%,H=3.90) | lr=3.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0060/150 | loss=1.2662 | base_rec=-0.8971 | guide_rec=-0.8970 (Δ=+0.00007) | KL=0.0000 | bAdv=3.88(3.9%,H=3.90) | lr=4.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0065/150 | loss=1.2282 | base_rec=-0.8594 | guide_rec=-0.8593 (Δ=+0.00008) | KL=0.0000 | bAdv=3.92(3.5%,H=3.90) | lr=4.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0070/150 | loss=1.1630 | base_rec=-0.7972 | guide_rec=-0.7972 (Δ=+0.00002) | KL=-0.0010 | bAdv=3.89(5.5%,H=3.91) | lr=4.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0075/150 | loss=1.0906 | base_rec=-0.7316 | guide_rec=-0.7315 (Δ=+0.00005) | KL=-0.0229 | bAdv=3.91(5.9%,H=3.92) | lr=5.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0080/150 | loss=1.0415 | base_rec=-0.6889 | guide_rec=-0.6889 (Δ=-0.00000) | KL=0.0252 | bAdv=3.91(3.1%,H=3.91) | lr=5.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0085/150 | loss=0.9929 | base_rec=-0.6468 | guide_rec=-0.6468 (Δ=+0.00001) | KL=0.1016 | bAdv=3.94(2.7%,H=3.90) | lr=5.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0090/150 | loss=0.9739 | base_rec=-0.6318 | guide_rec=-0.6319 (Δ=-0.00005) | KL=-0.0259 | bAdv=3.91(2.3%,H=3.91) | lr=6.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0095/150 | loss=0.9728 | base_rec=-0.6310 | guide_rec=-0.6309 (Δ=+0.00007) | KL=-0.0428 | bAdv=3.87(4.7%,H=3.89) | lr=6.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0100/150 | loss=0.9474 | base_rec=-0.6099 | guide_rec=-0.6097 (Δ=+0.00018) | KL=-0.0029 | bAdv=3.87(5.1%,H=3.89) | lr=6.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0105/150 | loss=0.9484 | base_rec=-0.6104 | guide_rec=-0.6103 (Δ=+0.00008) | KL=0.0482 | bAdv=3.86(3.5%,H=3.88) | lr=7.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0110/150 | loss=0.9386 | base_rec=-0.6052 | guide_rec=-0.6053 (Δ=-0.00009) | KL=-0.2778 | bAdv=3.86(2.7%,H=3.88) | lr=7.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0115/150 | loss=0.9405 | base_rec=-0.6043 | guide_rec=-0.6045 (Δ=-0.00025) | KL=0.1424 | bAdv=3.89(5.1%,H=3.88) | lr=7.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0120/150 | loss=0.9627 | base_rec=-0.6230 | guide_rec=-0.6232 (Δ=-0.00014) | KL=0.0639 | bAdv=3.87(2.0%,H=3.88) | lr=8.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0125/150 | loss=0.9471 | base_rec=-0.6118 | guide_rec=-0.6119 (Δ=-0.00009) | KL=-0.2917 | bAdv=3.92(2.7%,H=3.88) | lr=8.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0130/150 | loss=0.9407 | base_rec=-0.6081 | guide_rec=-0.6082 (Δ=-0.00003) | KL=-0.4476 | bAdv=3.90(3.5%,H=3.88) | lr=8.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0135/150 | loss=0.9736 | base_rec=-0.6358 | guide_rec=-0.6359 (Δ=-0.00014) | KL=-0.4572 | bAdv=3.92(4.7%,H=3.89) | lr=9.07e-05 | vram=12.5GB
+Ep 01/10 | Step 0140/150 | loss=0.9655 | base_rec=-0.6242 | guide_rec=-0.6240 (Δ=+0.00016) | KL=0.3839 | bAdv=3.94(1.2%,H=3.89) | lr=9.40e-05 | vram=12.5GB
+Ep 01/10 | Step 0145/150 | loss=0.9546 | base_rec=-0.6178 | guide_rec=-0.6177 (Δ=+0.00010) | KL=-0.1419 | bAdv=3.86(4.3%,H=3.90) | lr=9.73e-05 | vram=12.5GB
+Ep 01/10 | Step 0150/150 | loss=0.9457 | base_rec=-0.6031 | guide_rec=-0.6030 (Δ=+0.00005) | KL=0.8736 | bAdv=3.86(5.7%,H=3.89) | lr=1.00e-04 | vram=12.5GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797406000.981379   21695 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797406001.053099   21695 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797406004.494484   21695 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797406004.495142   21695 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[snapshot] Saved /content/runs/count_base_rope_flow_fairgnn_stable/snapshots/snapshot_ep01.png (CLS kNN Batch=2.1%, Cell_Line=6.3%)
+====================================================================================================
+Epoch 01/10 (3826.5s, 10.0 cells/s)
+  TRAIN | loss=1.1309 | base_rec=-0.7749 | guide_rec=-0.7749 (Δ=+0.00001) | KL=0.0124 | bAdv=3.912 (3.0%, H=3.91)
+  VAL   | loss=0.9402 | base_rec=-0.6035 (r=0.613, nz_mae=0.626) | guide_rec=-0.6035 (r=0.613, Δ=-0.00002) | KL=0.0986
+  VAL FairGNN CLS | c_base bAdv=3.891 (3.8%, H=3.89) | c_guided bAdv=3.891 (3.8%, H=3.89)
+====================================================================================================
+Ep 02/10 | Step 0001/150 | loss=0.9532 | base_rec=-0.6177 | guide_rec=-0.6176 (Δ=+0.00011) | KL=-0.4901 | bAdv=3.89(3.5%,H=3.89) | lr=1.00e-04 | vram=12.5GB
+Ep 02/10 | Step 0005/150 | loss=0.9230 | base_rec=-0.5908 | guide_rec=-0.5908 (Δ=-0.00002) | KL=-0.0791 | bAdv=3.87(4.7%,H=3.89) | lr=1.00e-04 | vram=12.5GB
+Ep 02/10 | Step 0010/150 | loss=0.9209 | base_rec=-0.5912 | guide_rec=-0.5913 (Δ=-0.00015) | KL=-0.4963 | bAdv=3.90(2.3%,H=3.89) | lr=1.00e-04 | vram=12.5GB
+Ep 02/10 | Step 0015/150 | loss=0.9306 | base_rec=-0.5985 | guide_rec=-0.5983 (Δ=+0.00022) | KL=-0.2179 | bAdv=3.89(4.7%,H=3.89) | lr=1.00e-04 | vram=12.5GB
+Ep 02/10 | Step 0020/150 | loss=0.9425 | base_rec=-0.6062 | guide_rec=-0.6060 (Δ=+0.00013) | KL=0.5467 | bAdv=3.95(3.9%,H=3.89) | lr=9.99e-05 | vram=12.5GB
+Ep 02/10 | Step 0025/150 | loss=0.9404 | base_rec=-0.6036 | guide_rec=-0.6035 (Δ=+0.00002) | KL=0.3670 | bAdv=3.92(4.7%,H=3.89) | lr=9.99e-05 | vram=12.5GB
+Ep 02/10 | Step 0030/150 | loss=0.9081 | base_rec=-0.5806 | guide_rec=-0.5806 (Δ=-0.00002) | KL=-0.4233 | bAdv=3.86(3.5%,H=3.89) | lr=9.99e-05 | vram=12.5GB
+Ep 02/10 | Step 0035/150 | loss=0.9291 | base_rec=-0.5933 | guide_rec=-0.5934 (Δ=-0.00009) | KL=0.2705 | bAdv=3.91(3.5%,H=3.89) | lr=9.98e-05 | vram=12.5GB
+Ep 02/10 | Step 0040/150 | loss=0.9373 | base_rec=-0.5973 | guide_rec=-0.5970 (Δ=+0.00029) | KL=0.7783 | bAdv=3.89(3.1%,H=3.89) | lr=9.98e-05 | vram=12.5GB
+Ep 02/10 | Step 0045/150 | loss=0.9347 | base_rec=-0.6014 | guide_rec=-0.6017 (Δ=-0.00028) | KL=-0.1570 | bAdv=3.91(2.7%,H=3.90) | lr=9.97e-05 | vram=12.5GB
+Ep 02/10 | Step 0050/150 | loss=0.9166 | base_rec=-0.5848 | guide_rec=-0.5846 (Δ=+0.00017) | KL=0.1048 | bAdv=3.89(3.1%,H=3.90) | lr=9.97e-05 | vram=12.5GB
+Ep 02/10 | Step 0055/150 | loss=0.9283 | base_rec=-0.5994 | guide_rec=-0.5996 (Δ=-0.00028) | KL=-0.5976 | bAdv=3.88(5.5%,H=3.90) | lr=9.96e-05 | vram=12.5GB
+Ep 02/10 | Step 0060/150 | loss=0.9226 | base_rec=-0.5903 | guide_rec=-0.5908 (Δ=-0.00052) | KL=-0.1592 | bAdv=3.87(2.3%,H=3.90) | lr=9.95e-05 | vram=12.5GB
+Ep 02/10 | Step 0065/150 | loss=0.9035 | base_rec=-0.5796 | guide_rec=-0.5799 (Δ=-0.00035) | KL=-0.7678 | bAdv=3.89(3.1%,H=3.89) | lr=9.95e-05 | vram=12.5GB
+Ep 02/10 | Step 0070/150 | loss=0.9110 | base_rec=-0.5841 | guide_rec=-0.5840 (Δ=+0.00010) | KL=-0.2412 | bAdv=3.93(1.2%,H=3.89) | lr=9.94e-05 | vram=12.5GB
+Ep 02/10 | Step 0075/150 | loss=0.9195 | base_rec=-0.5821 | guide_rec=-0.5821 (Δ=+0.00002) | KL=0.8830 | bAdv=3.90(2.0%,H=3.88) | lr=9.93e-05 | vram=12.5GB
+Ep 02/10 | Step 0080/150 | loss=0.9079 | base_rec=-0.5857 | guide_rec=-0.5856 (Δ=+0.00006) | KL=-1.0981 | bAdv=3.86(2.7%,H=3.88) | lr=9.92e-05 | vram=12.5GB
+Ep 02/10 | Step 0085/150 | loss=0.9049 | base_rec=-0.5838 | guide_rec=-0.5841 (Δ=-0.00023) | KL=-1.0676 | bAdv=3.95(3.5%,H=3.88) | lr=9.91e-05 | vram=12.5GB
+Ep 02/10 | Step 0090/150 | loss=0.8985 | base_rec=-0.5683 | guide_rec=-0.5688 (Δ=-0.00050) | KL=0.2769 | bAdv=3.86(3.9%,H=3.89) | lr=9.90e-05 | vram=12.5GB
+Ep 02/10 | Step 0095/150 | loss=0.9224 | base_rec=-0.5942 | guide_rec=-0.5940 (Δ=+0.00025) | KL=-0.5812 | bAdv=3.95(4.3%,H=3.89) | lr=9.88e-05 | vram=12.5GB
+Ep 02/10 | Step 0100/150 | loss=0.9056 | base_rec=-0.5765 | guide_rec=-0.5763 (Δ=+0.00016) | KL=0.0858 | bAdv=3.92(4.7%,H=3.89) | lr=9.87e-05 | vram=12.5GB
+Ep 02/10 | Step 0105/150 | loss=0.9024 | base_rec=-0.5734 | guide_rec=-0.5736 (Δ=-0.00021) | KL=-0.0166 | bAdv=3.87(4.3%,H=3.90) | lr=9.86e-05 | vram=12.5GB
+Ep 02/10 | Step 0110/150 | loss=0.8721 | base_rec=-0.5486 | guide_rec=-0.5486 (Δ=-0.00003) | KL=0.2338 | bAdv=3.92(1.6%,H=3.90) | lr=9.85e-05 | vram=12.5GB
+Ep 02/10 | Step 0115/150 | loss=0.8395 | base_rec=-0.5263 | guide_rec=-0.5263 (Δ=-0.00000) | KL=-0.3217 | bAdv=3.92(2.0%,H=3.90) | lr=9.83e-05 | vram=12.5GB
+Ep 02/10 | Step 0120/150 | loss=0.8158 | base_rec=-0.5104 | guide_rec=-0.5103 (Δ=+0.00010) | KL=-0.7944 | bAdv=3.86(4.7%,H=3.90) | lr=9.82e-05 | vram=12.5GB
+Ep 02/10 | Step 0125/150 | loss=0.8047 | base_rec=-0.4975 | guide_rec=-0.4976 (Δ=-0.00004) | KL=-0.0486 | bAdv=3.90(3.9%,H=3.90) | lr=9.80e-05 | vram=12.5GB
+Ep 02/10 | Step 0130/150 | loss=0.7821 | base_rec=-0.4885 | guide_rec=-0.4884 (Δ=+0.00006) | KL=-1.3423 | bAdv=3.89(5.9%,H=3.90) | lr=9.78e-05 | vram=12.5GB
+Ep 02/10 | Step 0135/150 | loss=0.7829 | base_rec=-0.4798 | guide_rec=-0.4797 (Δ=+0.00009) | KL=0.3557 | bAdv=3.93(2.7%,H=3.90) | lr=9.77e-05 | vram=12.5GB
+Ep 02/10 | Step 0140/150 | loss=0.8030 | base_rec=-0.4904 | guide_rec=-0.4902 (Δ=+0.00016) | KL=1.1041 | bAdv=3.89(4.7%,H=3.89) | lr=9.75e-05 | vram=12.5GB
+Ep 02/10 | Step 0145/150 | loss=0.8050 | base_rec=-0.4965 | guide_rec=-0.4964 (Δ=+0.00011) | KL=0.3356 | bAdv=3.95(5.1%,H=3.88) | lr=9.73e-05 | vram=12.5GB
+Traceback (most recent call last):
+  File "/content/scratch/train_count_base_colab.py", line 944, in <module>
+    main()
+    ~~~~^^
+  File "/content/scratch/train_count_base_colab.py", line 693, in main
+    out = model(
+        gene_indices=gene_indices,
+    ...<6 lines>...
+        k_chunk_size=args.k_chunk_size,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/src/custom_machine_learning_blocks/model/architecture/count_base.py", line 397, in forward
+    base_ll = self.decode_log_likelihood(
+        z_base, log_total_counts, rna_counts, k_chunk_size=k_chunk_size
+    )
+  File "/content/src/custom_machine_learning_blocks/model/architecture/count_base.py", line 315, in decode_log_likelihood
+    ll_c = checkpoint(
+        self._decode_chunk_ll, z_c, log_total_counts, rna_counts, use_reentrant=False
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 606, in checkpoint
+    return _checkpoint_impl(
+        function,
+    ...<8 lines>...
+        respect_saved_tensors_hooks=respect_saved_tensors_hooks,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 681, in _checkpoint_impl
+    gen.throw(e)
+    ~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 1988, in _checkpoint_without_reentrant_generator_impl
+    yield
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 678, in _checkpoint_impl
+    ret = function(*args, **kwargs)
+  File "/content/src/custom_machine_learning_blocks/model/architecture/count_base.py", line 286, in _decode_chunk_ll
+    base_dist=GammaPoisson(
+              ~~~~~~~~~~~~^
+        concentration=theta,
+        ^^^^^^^^^^^^^^^^^^^^
+        rate=rate,
+        ^^^^^^^^^^
+    ),
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pyro/distributions/distribution.py", line 26, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pyro/distributions/conjugate.py", line 256, in __init__
+    super().__init__(self._gamma._batch_shape, validate_args=validate_args)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributions/distribution.py", line 77, in __init__
+    raise ValueError(
+    ...<5 lines>...
+    )
+ValueError: Expected parameter concentration (Tensor of shape (32, 25, 36518)) of distribution GammaPoisson() to satisfy the constraint GreaterThan(lower_bound=0.0), but found invalid values:
+tensor([[[nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         ...,
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan]],
+
+        [[nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         ...,
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan]],
+
+        [[nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         ...,
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan]],
+
+        ...,
+
+        [[nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         ...,
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan]],
+
+        [[nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         ...,
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan]],
+
+        [[nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         ...,
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan],
+         [nan, nan, nan,  ..., nan, nan, nan]]], device='cuda:0',
+       grad_fn=<ClampBackward1>)
+Killing tunnel 127.0.0.1:7860 <> https://ac849095f886424630.gradio.live
+* Run finished. Uploading logs to Trackio (please wait...)

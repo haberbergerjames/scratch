@@ -1,0 +1,135 @@
+Device: cuda (Tesla T4)
+Precision: amp torch.float16 | Effective batch=128 (micro=16, accum=8) | K=100 (chunk=25) | Random token budget=1536 (keep_prob=0.75)
+Loaded CSR dataset in 1.6s: train=80,971, val=11,150, test=11,150 | genes=36,518, guides=6,813, batches=56, cell_lines=24
+Model parameters: 35,176,586 (main=35,128,658, FairGNN batch_adv=47,928) | adv_mode=maxent, lambda_adv=0.5
+* Trackio project initialized: count-base-model
+* Trackio metrics logged to: /content/runs/count_base_rope_flow_fairgnn_k3/.trackio
+* View dashboard by running in your terminal:
+[1m[38;5;208mtrackio show --project "count-base-model"[0m
+* or by running in Python: trackio.show(project="count-base-model")
+* Created new run: count_base_rope_flow_fairgnn_k3_b128
+Trackio initialized -> /content/runs/count_base_rope_flow_fairgnn_k3/.trackio (project=count-base-model, run=count_base_rope_flow_fairgnn_k3_b128)
+[1m[38;5;208m* Trackio UI launched at: https://b38f4dde849050b19a.gradio.live/?project=count-base-model[0m
+
+* Trackio dashboard opened in browser with write access at: https://b38f4dde849050b19a.gradio.live?project=count-base-model&write_token=ubeaM1kOz5uobCk32MRj2l3sGayEgsJd-XwW3ZORl4U
+* Only share this write_token with trusted users, as it allows them to write logs, rename/delete runs, and connect MCP tools.
+Ep 01/6 | Step 0001/40 | loss=1.9499 | base_rec=-0.9748 | guide_rec=-0.9747 (Δ=+0.00003) | KL=0.0000 | KL_base=14.0000 | bAdv=4.12(0.0%,H=3.96) | lr=5.00e-06 | vram=6.5GB
+Ep 01/6 | Step 0005/40 | loss=1.8860 | base_rec=-0.9428 | guide_rec=-0.9428 (Δ=-0.00001) | KL=0.0000 | KL_base=14.0000 | bAdv=4.06(3.9%,H=3.98) | lr=1.50e-05 | vram=6.7GB
+Ep 01/6 | Step 0010/40 | loss=1.9648 | base_rec=-0.9822 | guide_rec=-0.9822 (Δ=-0.00004) | KL=0.0000 | KL_base=14.0000 | bAdv=3.99(1.6%,H=3.98) | lr=2.75e-05 | vram=6.7GB
+Ep 01/6 | Step 0015/40 | loss=1.9139 | base_rec=-0.9568 | guide_rec=-0.9568 (Δ=+0.00001) | KL=0.0000 | KL_base=14.0000 | bAdv=3.96(0.8%,H=3.97) | lr=4.00e-05 | vram=6.7GB
+Ep 01/6 | Step 0020/40 | loss=1.9632 | base_rec=-0.9814 | guide_rec=-0.9814 (Δ=-0.00004) | KL=0.0000 | KL_base=14.0000 | bAdv=3.90(4.7%,H=3.96) | lr=5.25e-05 | vram=6.7GB
+Ep 01/6 | Step 0025/40 | loss=1.8909 | base_rec=-0.9453 | guide_rec=-0.9452 (Δ=+0.00002) | KL=0.0000 | KL_base=14.0000 | bAdv=3.94(1.6%,H=3.95) | lr=6.50e-05 | vram=6.7GB
+Ep 01/6 | Step 0030/40 | loss=1.8744 | base_rec=-0.9370 | guide_rec=-0.9370 (Δ=+0.00005) | KL=0.0000 | KL_base=14.0000 | bAdv=3.98(1.6%,H=3.94) | lr=7.75e-05 | vram=6.7GB
+Ep 01/6 | Step 0035/40 | loss=1.7202 | base_rec=-0.8600 | guide_rec=-0.8598 (Δ=+0.00017) | KL=0.0000 | KL_base=14.0000 | bAdv=3.88(3.9%,H=3.94) | lr=9.00e-05 | vram=6.7GB
+Traceback (most recent call last):
+  File "/content/scratch/train_count_base_colab.py", line 968, in <module>
+    main()
+    ~~~~^^
+  File "/content/scratch/train_count_base_colab.py", line 696, in main
+    out = model(
+        gene_indices=gene_indices,
+    ...<6 lines>...
+        k_chunk_size=args.k_chunk_size,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/src/custom_machine_learning_blocks/model/architecture/count_base.py", line 425, in forward
+    base_ll = self.decode_log_likelihood(
+        z_base, log_total_counts, rna_counts, k_chunk_size=k_chunk_size
+    )
+  File "/content/src/custom_machine_learning_blocks/model/architecture/count_base.py", line 317, in decode_log_likelihood
+    ll_c = checkpoint(
+        self._decode_chunk_ll, z_c, log_total_counts, rna_counts, use_reentrant=False
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 606, in checkpoint
+    return _checkpoint_impl(
+        function,
+    ...<8 lines>...
+        respect_saved_tensors_hooks=respect_saved_tensors_hooks,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 681, in _checkpoint_impl
+    gen.throw(e)
+    ~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 1988, in _checkpoint_without_reentrant_generator_impl
+    yield
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 678, in _checkpoint_impl
+    ret = function(*args, **kwargs)
+  File "/content/src/custom_machine_learning_blocks/model/architecture/count_base.py", line 288, in _decode_chunk_ll
+    base_dist=GammaPoisson(
+              ~~~~~~~~~~~~^
+        concentration=theta,
+        ^^^^^^^^^^^^^^^^^^^^
+        rate=rate,
+        ^^^^^^^^^^
+    ),
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/pyro/distributions/distribution.py", line 26, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/pyro/distributions/conjugate.py", line 256, in __init__
+    super().__init__(self._gamma._batch_shape, validate_args=validate_args)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/distributions/distribution.py", line 77, in __init__
+    raise ValueError(
+    ...<5 lines>...
+    )
+ValueError: Expected parameter concentration (Tensor of shape (16, 25, 36518)) of distribution GammaPoisson() to satisfy the constraint GreaterThan(lower_bound=0.0), but found invalid values:
+tensor([[[0.5842, 0.7310, 0.7194,  ..., 0.4563, 0.6144, 0.5624],
+         [0.5741, 0.5115, 0.5742,  ..., 0.5461, 0.6290, 0.6954],
+         [0.5302, 0.6534, 0.6515,  ..., 0.7312, 0.4552, 0.4224],
+         ...,
+         [0.4595, 0.5766, 0.4166,  ..., 0.5472, 0.6701, 0.6471],
+         [   nan,    nan,    nan,  ...,    nan,    nan,    nan],
+         [0.7896, 0.5837, 0.5889,  ..., 0.4818, 0.6883, 0.5252]],
+
+        [[0.5172, 0.6509, 0.5064,  ..., 0.8194, 0.6661, 0.4719],
+         [0.6454, 0.6758, 0.5098,  ..., 0.5297, 0.6356, 0.5815],
+         [0.5730, 0.6472, 0.5168,  ..., 0.4408, 0.5961, 0.5185],
+         ...,
+         [0.7109, 0.6992, 0.9143,  ..., 0.6066, 0.6943, 0.5429],
+         [0.6195, 0.6367, 0.5899,  ..., 0.3394, 0.5820, 0.3528],
+         [0.6602, 0.7120, 0.6916,  ..., 0.4577, 0.7917, 0.4534]],
+
+        [[0.5128, 0.7983, 0.7553,  ..., 0.3613, 0.6131, 0.4806],
+         [0.6118, 0.5507, 0.5293,  ..., 0.5361, 0.5972, 0.5527],
+         [0.5939, 0.8163, 0.3572,  ..., 0.6367, 0.5308, 0.3394],
+         ...,
+         [0.5136, 0.6443, 0.3577,  ..., 0.5852, 0.4851, 0.2724],
+         [0.6006, 0.7390, 0.5143,  ..., 0.6640, 0.6381, 0.4886],
+         [0.5085, 0.6928, 0.5496,  ..., 0.6194, 0.8856, 0.6592]],
+
+        ...,
+
+        [[0.3964, 0.8600, 0.5955,  ..., 0.6355, 0.5050, 0.5267],
+         [0.5333, 0.7392, 0.6394,  ..., 0.6389, 0.5912, 0.5447],
+         [0.6188, 0.6412, 0.6292,  ..., 0.5165, 0.7285, 0.5447],
+         ...,
+         [0.4611, 0.6284, 0.4536,  ..., 0.5706, 0.6592, 0.4234],
+         [0.5861, 0.9182, 0.4455,  ..., 0.5865, 0.5070, 0.4425],
+         [0.5609, 0.6629, 0.5728,  ..., 0.5183, 0.5167, 0.5307]],
+
+        [[0.5835, 0.7768, 0.5289,  ..., 0.5711, 0.7251, 0.4620],
+         [0.4927, 0.5978, 0.3622,  ..., 0.5881, 0.6216, 0.4800],
+         [0.5699, 0.7940, 0.5116,  ..., 0.5356, 0.8154, 0.6291],
+         ...,
+         [0.5566, 0.8262, 0.6066,  ..., 0.6941, 0.6934, 0.6684],
+         [0.7182, 1.0247, 0.4965,  ..., 0.6648, 0.5661, 0.4129],
+         [0.4316, 0.6058, 0.4017,  ..., 0.7414, 0.5339, 0.6522]],
+
+        [[0.4946, 0.7349, 0.5211,  ..., 0.6194, 0.5351, 0.6909],
+         [0.6231, 0.7001, 0.6411,  ..., 0.5479, 0.5874, 0.4579],
+         [0.4297, 0.8723, 0.2994,  ..., 0.6689, 0.5173, 0.5270],
+         ...,
+         [0.5920, 0.8002, 0.2838,  ..., 0.7576, 0.7687, 0.5069],
+         [0.5490, 0.7035, 0.4896,  ..., 0.5877, 0.6055, 0.5472],
+         [0.5058, 0.7118, 0.5046,  ..., 0.5274, 0.5482, 0.5049]]],
+       device='cuda:0', grad_fn=<ClampBackward1>)
+Killing tunnel 127.0.0.1:7860 <> https://b38f4dde849050b19a.gradio.live
+* Run finished. Uploading logs to Trackio (please wait...)

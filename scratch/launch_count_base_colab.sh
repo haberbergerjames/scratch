@@ -14,7 +14,7 @@ PROJECT_DIR="/home/main/Projects/2026/DEC/scratch"
 DATA_BUNDLE="${DATA_BUNDLE:-$SCRATCH_DIR/csr_bundle.tar.zst}"
 CODE_TAR="${SCRATCH_DIR}/count_base_code.tar.gz"
 
-RUN_DIR_NAME="count_base_rope_flow_fairgnn"
+RUN_DIR_NAME="count_base_spline_flow_fairgnn"
 REMOTE_OUT_DIR="/content/runs/${RUN_DIR_NAME}"
 LOCAL_RUNS_ROOT="${PROJECT_DIR}/runs"
 LOCAL_OUT_DIR="${LOCAL_RUNS_ROOT}/${RUN_DIR_NAME}"
@@ -133,29 +133,33 @@ if [ "${VRAM_GB:-0}" -ge 70 ]; then
     BATCH_SIZE=256
     MICRO_BS=64
     K_CHUNK=25
-    MAX_STEPS_PER_EPOCH=0
+    MAX_STEPS_PER_EPOCH=150
     EPOCHS=10
+    PLOT_EVERY=2
     EVAL_CELLS=2048
 elif [ "${VRAM_GB:-0}" -ge 35 ]; then
     BATCH_SIZE=256
     MICRO_BS=32
     K_CHUNK=25
-    MAX_STEPS_PER_EPOCH=0
+    MAX_STEPS_PER_EPOCH=150
     EPOCHS=10
+    PLOT_EVERY=2
     EVAL_CELLS=2048
 elif [ "${VRAM_GB:-0}" -ge 20 ]; then
     BATCH_SIZE=256
-    MICRO_BS=24
+    MICRO_BS=32
     K_CHUNK=25
-    MAX_STEPS_PER_EPOCH=150
-    EPOCHS=10
+    MAX_STEPS_PER_EPOCH=100
+    EPOCHS=6
+    PLOT_EVERY=1
     EVAL_CELLS=1536
 else
     BATCH_SIZE=128
     MICRO_BS=16
     K_CHUNK=25
-    MAX_STEPS_PER_EPOCH=40
+    MAX_STEPS_PER_EPOCH=80
     EPOCHS=8
+    PLOT_EVERY=1
     EVAL_CELLS=1024
 fi
 echo "[launcher] Detected VRAM=${VRAM_GB}GB (${ALLOCATED_GPU}) -> batch_size=${BATCH_SIZE}, micro_batch_size=${MICRO_BS}, K=100 (k_chunk=${K_CHUNK}), epochs=${EPOCHS}, max_steps=${MAX_STEPS_PER_EPOCH}"
@@ -175,15 +179,17 @@ python3 -u /content/scratch/train_count_base_colab.py \
   --epochs ${EPOCHS} \
   --max-steps-per-epoch ${MAX_STEPS_PER_EPOCH} \
   --max-eval-cells ${EVAL_CELLS} \
-  --plot-every 2 \
+  --plot-every ${PLOT_EVERY} \
+  --embed-umap-every 10 \
   --num-samples 100 \
   --k-chunk-size ${K_CHUNK} \
   --max-gene-tokens 1536 \
-  --gene-keep-prob 0.75 \
+  --gene-keep-prob 0.80 \
   --dim 128 \
   --n-layers 6 \
   --n-heads 4 \
   --flow-hidden 256 \
+  --flow-type spline_coupling \
   --decoder-hidden 256 \
   --size-factor-dim 32 \
   --lr 1e-4 \
@@ -192,14 +198,14 @@ python3 -u /content/scratch/train_count_base_colab.py \
   --warmup-epochs 1.0 \
   --weight-decay 1e-2 \
   --adv-mode maxent \
-  --lambda-adv 250.0 \
+  --lambda-adv 0.5 \
   --adv-warmup-epochs 1.0 \
   --grad-checkpoint \
   --log-every 1 \
   --print-every 5 \
   --trackio-share \
   --out-dir '${REMOTE_OUT_DIR}' \
-  --run-name count_base_rope_flow_fairgnn_b${BATCH_SIZE} \
+  --run-name count_base_spline_flow_fairgnn_b${BATCH_SIZE} \
   > '${REMOTE_OUT_DIR}/train.log' 2>&1
 EC=\$?
 if [ \"\$EC\" -eq 0 ] && [ -f '${REMOTE_OUT_DIR}/best.pt' ]; then

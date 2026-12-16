@@ -1,0 +1,115 @@
+Device: cuda (Tesla T4)
+Precision: amp torch.float16 | Effective batch=128 (micro=16, accum=8) | K=100 (chunk=25) | Random token budget=1536 (keep_prob=0.75)
+Loaded CSR dataset in 1.5s: train=80,971, val=11,150, test=11,150 | genes=36,518, guides=6,813, batches=56, cell_lines=24
+Model parameters: 35,176,586 (main=35,128,658, FairGNN batch_adv=47,928) | adv_mode=maxent, lambda_adv=0.5
+* Trackio project initialized: count-base-model
+* Trackio metrics logged to: /content/runs/count_base_rope_flow_fairgnn_k3/.trackio
+* View dashboard by running in your terminal:
+[1m[38;5;208mtrackio show --project "count-base-model"[0m
+* or by running in Python: trackio.show(project="count-base-model")
+* Created new run: count_base_rope_flow_fairgnn_k3_b128
+Trackio initialized -> /content/runs/count_base_rope_flow_fairgnn_k3/.trackio (project=count-base-model, run=count_base_rope_flow_fairgnn_k3_b128)
+[1m[38;5;208m* Trackio UI launched at: https://b8d4c45ced3008cd9a.gradio.live/?project=count-base-model[0m
+
+* Trackio dashboard opened in browser with write access at: https://b8d4c45ced3008cd9a.gradio.live?project=count-base-model&write_token=6cDp5z_DzvE2S7ytAPpxTFVPpDIitxRYrjcA424rd_w
+* Only share this write_token with trusted users, as it allows them to write logs, rename/delete runs, and connect MCP tools.
+Ep 01/6 | Step 0001/40 | loss=1.9557 | base_rec=-0.9748 | guide_rec=-0.9747 (Δ=+0.00003) | KL=0.0000 | KL_base=225.0190 | bAdv=4.12(0.0%,H=3.96) | lr=5.00e-06 | vram=9.2GB
+Ep 01/6 | Step 0005/40 | loss=1.8917 | base_rec=-0.9428 | guide_rec=-0.9428 (Δ=-0.00001) | KL=0.0000 | KL_base=221.6692 | bAdv=4.06(3.9%,H=3.98) | lr=1.50e-05 | vram=9.4GB
+Ep 01/6 | Step 0010/40 | loss=1.9703 | base_rec=-0.9822 | guide_rec=-0.9823 (Δ=-0.00004) | KL=0.0000 | KL_base=210.9859 | bAdv=3.99(1.6%,H=3.98) | lr=2.75e-05 | vram=9.4GB
+Ep 01/6 | Step 0015/40 | loss=1.9193 | base_rec=-0.9570 | guide_rec=-0.9570 (Δ=+0.00001) | KL=0.0000 | KL_base=195.0489 | bAdv=3.96(0.8%,H=3.97) | lr=4.00e-05 | vram=9.4GB
+Ep 01/6 | Step 0020/40 | loss=1.9696 | base_rec=-0.9822 | guide_rec=-0.9823 (Δ=-0.00004) | KL=0.0000 | KL_base=186.8477 | bAdv=3.90(4.7%,H=3.96) | lr=5.25e-05 | vram=9.4GB
+Ep 01/6 | Step 0025/40 | loss=1.9010 | base_rec=-0.9479 | guide_rec=-0.9479 (Δ=+0.00001) | KL=0.0000 | KL_base=189.5551 | bAdv=3.94(3.9%,H=3.95) | lr=6.50e-05 | vram=9.4GB
+Ep 01/6 | Step 0030/40 | loss=1.8952 | base_rec=-0.9445 | guide_rec=-0.9445 (Δ=+0.00003) | KL=0.0000 | KL_base=229.7869 | bAdv=3.98(1.6%,H=3.94) | lr=7.75e-05 | vram=9.4GB
+Ep 01/6 | Step 0035/40 | loss=1.7659 | base_rec=-0.8775 | guide_rec=-0.8774 (Δ=+0.00015) | KL=0.0000 | KL_base=403.4648 | bAdv=3.88(3.9%,H=3.95) | lr=9.00e-05 | vram=9.4GB
+Ep 01/6 | Step 0040/40 | loss=1.6655 | base_rec=-0.8165 | guide_rec=-0.8161 (Δ=+0.00042) | KL=0.0000 | KL_base=1202.5368 | bAdv=3.92(3.1%,H=3.95) | lr=1.00e-04 | vram=9.4GB
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797433933.118391    2746 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797433939.439976    2746 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[snapshot] Saved /content/runs/count_base_rope_flow_fairgnn_k3/snapshots/snapshot_ep01.png (CLS kNN Batch=2.4%, Cell_Line=6.7%)
+====================================================================================================
+Epoch 01/6 (859.2s, 6.0 cells/s)
+  TRAIN | loss=1.8787 | base_rec=-0.9353 | guide_rec=-0.9353 (Δ=+0.00001) | KL=0.0000 | KL_base=295.5390 | bAdv=3.960 (3.0%, H=3.96)
+  VAL   | loss=3.2526 | base_rec=-0.7983 (r=0.434, nz_mae=0.826) | guide_rec=-0.7983 (r=0.434, Δ=+0.00000) | KL=0.0000 | KL_base=60476.2841
+  VAL FairGNN CLS | c_base bAdv=3.907 (3.8%, H=3.95) | c_guided bAdv=3.907 (3.8%, H=3.95)
+====================================================================================================
+Ep 02/6 | Step 0001/40 | loss=1.6915 | base_rec=-0.8250 | guide_rec=-0.8254 (Δ=-0.00032) | KL=0.0000 | KL_base=1500.4353 | bAdv=3.91(3.1%,H=3.95) | lr=1.00e-04 | vram=9.4GB
+[warn] Ep 02 Step 0003: non-finite grad norm -> skipping step
+Ep 02/6 | Step 0005/40 | loss=1.5226 | base_rec=-0.7364 | guide_rec=-0.7366 (Δ=-0.00020) | KL=0.0000 | KL_base=1807.8099 | bAdv=3.90(3.9%,H=3.95) | lr=9.99e-05 | vram=9.4GB
+Ep 02/6 | Step 0010/40 | loss=1.3651 | base_rec=-0.6615 | guide_rec=-0.6613 (Δ=+0.00021) | KL=0.0000 | KL_base=1545.9054 | bAdv=3.88(5.5%,H=3.96) | lr=9.94e-05 | vram=9.4GB
+Ep 02/6 | Step 0015/40 | loss=1.2485 | base_rec=-0.6016 | guide_rec=-0.6015 (Δ=+0.00012) | KL=0.0000 | KL_base=1656.8609 | bAdv=3.89(3.1%,H=3.95) | lr=9.87e-05 | vram=9.4GB
+Ep 02/6 | Step 0020/40 | loss=1.1607 | base_rec=-0.5662 | guide_rec=-0.5664 (Δ=-0.00021) | KL=0.0000 | KL_base=1027.7194 | bAdv=3.89(4.7%,H=3.96) | lr=9.77e-05 | vram=9.4GB
+Ep 02/6 | Step 0025/40 | loss=1.0948 | base_rec=-0.5353 | guide_rec=-0.5353 (Δ=-0.00006) | KL=0.0000 | KL_base=882.9147 | bAdv=3.95(1.6%,H=3.96) | lr=9.64e-05 | vram=9.4GB
+Ep 02/6 | Step 0030/40 | loss=1.0376 | base_rec=-0.5089 | guide_rec=-0.5089 (Δ=-0.00001) | KL=0.0000 | KL_base=722.3929 | bAdv=3.95(3.9%,H=3.98) | lr=9.48e-05 | vram=9.4GB
+Ep 02/6 | Step 0035/40 | loss=1.0336 | base_rec=-0.5080 | guide_rec=-0.5082 (Δ=-0.00017) | KL=0.0000 | KL_base=638.7667 | bAdv=3.95(2.3%,H=3.98) | lr=9.30e-05 | vram=9.4GB
+Ep 02/6 | Step 0040/40 | loss=0.9992 | base_rec=-0.4915 | guide_rec=-0.4915 (Δ=-0.00003) | KL=0.0000 | KL_base=592.3001 | bAdv=3.94(2.3%,H=3.98) | lr=9.09e-05 | vram=9.4GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[snapshot] Saved /content/runs/count_base_rope_flow_fairgnn_k3/snapshots/snapshot_ep02.png (CLS kNN Batch=2.3%, Cell_Line=6.3%)
+====================================================================================================
+Epoch 02/6 (875.6s, 5.8 cells/s)
+  TRAIN | loss=1.2275 | base_rec=-0.5971 | guide_rec=-0.5970 (Δ=+0.00001) | KL=0.0000 | KL_base=1218.0930 | bAdv=3.931 (2.9%, H=3.96)
+  VAL   | loss=1.0048 | base_rec=-0.4945 (r=0.760, nz_mae=0.516) | guide_rec=-0.4946 (r=0.760, Δ=-0.00002) | KL=0.0000 | KL_base=571.2022
+  VAL FairGNN CLS | c_base bAdv=3.929 (3.1%, H=3.97) | c_guided bAdv=3.929 (3.1%, H=3.97)
+====================================================================================================
+Ep 03/6 | Step 0001/40 | loss=1.0035 | base_rec=-0.4939 | guide_rec=-0.4940 (Δ=-0.00002) | KL=0.0000 | KL_base=570.7601 | bAdv=3.93(0.8%,H=3.97) | lr=9.05e-05 | vram=9.4GB
+Ep 03/6 | Step 0005/40 | loss=0.9828 | base_rec=-0.4842 | guide_rec=-0.4841 (Δ=+0.00008) | KL=0.0000 | KL_base=531.3675 | bAdv=3.96(2.3%,H=3.97) | lr=8.86e-05 | vram=9.4GB
+Ep 03/6 | Step 0010/40 | loss=0.9573 | base_rec=-0.4717 | guide_rec=-0.4717 (Δ=-0.00003) | KL=0.0000 | KL_base=505.4509 | bAdv=3.94(2.3%,H=3.96) | lr=8.61e-05 | vram=9.4GB
+Ep 03/6 | Step 0015/40 | loss=0.9517 | base_rec=-0.4696 | guide_rec=-0.4696 (Δ=-0.00001) | KL=0.0000 | KL_base=454.6854 | bAdv=3.90(0.8%,H=3.95) | lr=8.33e-05 | vram=9.4GB
+Ep 03/6 | Step 0020/40 | loss=0.9732 | base_rec=-0.4806 | guide_rec=-0.4806 (Δ=+0.00003) | KL=0.0000 | KL_base=438.6382 | bAdv=3.96(2.3%,H=3.95) | lr=8.04e-05 | vram=9.4GB
+Ep 03/6 | Step 0025/40 | loss=0.9592 | base_rec=-0.4739 | guide_rec=-0.4739 (Δ=-0.00004) | KL=0.0000 | KL_base=416.9848 | bAdv=3.90(3.9%,H=3.95) | lr=7.73e-05 | vram=9.4GB
+Ep 03/6 | Step 0030/40 | loss=0.9558 | base_rec=-0.4724 | guide_rec=-0.4724 (Δ=-0.00001) | KL=0.0000 | KL_base=402.6591 | bAdv=3.90(0.8%,H=3.94) | lr=7.41e-05 | vram=9.4GB
+Ep 03/6 | Step 0035/40 | loss=0.9469 | base_rec=-0.4681 | guide_rec=-0.4681 (Δ=-0.00003) | KL=0.0000 | KL_base=392.7045 | bAdv=3.91(5.5%,H=3.94) | lr=7.07e-05 | vram=9.4GB
+Ep 03/6 | Step 0040/40 | loss=0.9579 | base_rec=-0.4737 | guide_rec=-0.4738 (Δ=-0.00006) | KL=0.0000 | KL_base=378.7307 | bAdv=3.89(3.1%,H=3.95) | lr=6.72e-05 | vram=9.4GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[snapshot] Saved /content/runs/count_base_rope_flow_fairgnn_k3/snapshots/snapshot_ep03.png (CLS kNN Batch=2.2%, Cell_Line=6.2%)
+====================================================================================================
+Epoch 03/6 (873.7s, 5.9 cells/s)
+  TRAIN | loss=0.9647 | base_rec=-0.4762 | guide_rec=-0.4762 (Δ=-0.00001) | KL=0.0000 | KL_base=449.1923 | bAdv=3.924 (2.7%, H=3.95)
+  VAL   | loss=0.9410 | base_rec=-0.4653 (r=0.796, nz_mae=0.468) | guide_rec=-0.4653 (r=0.796, Δ=-0.00001) | KL=0.0000 | KL_base=381.4541
+  VAL FairGNN CLS | c_base bAdv=3.917 (3.5%, H=3.95) | c_guided bAdv=3.917 (3.5%, H=3.95)
+====================================================================================================
+Ep 04/6 | Step 0001/40 | loss=0.9328 | base_rec=-0.4612 | guide_rec=-0.4612 (Δ=-0.00002) | KL=0.0000 | KL_base=380.9435 | bAdv=3.92(4.7%,H=3.95) | lr=6.65e-05 | vram=9.4GB
+Ep 04/6 | Step 0005/40 | loss=0.9416 | base_rec=-0.4657 | guide_rec=-0.4657 (Δ=+0.00003) | KL=0.0000 | KL_base=371.8110 | bAdv=3.91(3.1%,H=3.95) | lr=6.36e-05 | vram=9.4GB
+Ep 04/6 | Step 0010/40 | loss=0.9149 | base_rec=-0.4526 | guide_rec=-0.4525 (Δ=+0.00004) | KL=0.0000 | KL_base=359.5750 | bAdv=3.91(3.1%,H=3.95) | lr=5.99e-05 | vram=9.4GB
+Ep 04/6 | Step 0015/40 | loss=0.9574 | base_rec=-0.4738 | guide_rec=-0.4739 (Δ=-0.00002) | KL=0.0000 | KL_base=354.2924 | bAdv=3.85(3.9%,H=3.94) | lr=5.62e-05 | vram=9.4GB
+Ep 04/6 | Step 0020/40 | loss=0.9314 | base_rec=-0.4610 | guide_rec=-0.4610 (Δ=-0.00001) | KL=0.0000 | KL_base=343.8152 | bAdv=3.86(3.9%,H=3.92) | lr=5.25e-05 | vram=9.4GB
+Ep 04/6 | Step 0025/40 | loss=0.9235 | base_rec=-0.4571 | guide_rec=-0.4570 (Δ=+0.00004) | KL=0.0000 | KL_base=344.0598 | bAdv=3.90(3.1%,H=3.92) | lr=4.88e-05 | vram=9.4GB
+Ep 04/6 | Step 0030/40 | loss=0.9197 | base_rec=-0.4551 | guide_rec=-0.4550 (Δ=+0.00001) | KL=0.0000 | KL_base=349.1897 | bAdv=3.85(4.7%,H=3.93) | lr=4.51e-05 | vram=9.4GB
+Ep 04/6 | Step 0035/40 | loss=0.9433 | base_rec=-0.4669 | guide_rec=-0.4669 (Δ=+0.00002) | KL=0.0000 | KL_base=348.1840 | bAdv=3.92(3.1%,H=3.94) | lr=4.14e-05 | vram=9.4GB
+Ep 04/6 | Step 0040/40 | loss=0.9193 | base_rec=-0.4548 | guide_rec=-0.4548 (Δ=+0.00004) | KL=0.0000 | KL_base=353.5791 | bAdv=3.95(3.1%,H=3.93) | lr=3.78e-05 | vram=9.4GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[snapshot] Saved /content/runs/count_base_rope_flow_fairgnn_k3/snapshots/snapshot_ep04.png (CLS kNN Batch=2.1%, Cell_Line=6.8%)
+====================================================================================================
+Epoch 04/6 (861.7s, 5.9 cells/s)
+  TRAIN | loss=0.9346 | base_rec=-0.4625 | guide_rec=-0.4625 (Δ=-0.00001) | KL=0.0000 | KL_base=354.7203 | bAdv=3.911 (3.4%, H=3.94)
+  VAL   | loss=0.9271 | base_rec=-0.4587 (r=0.806, nz_mae=0.454) | guide_rec=-0.4587 (r=0.806, Δ=-0.00001) | KL=0.0000 | KL_base=353.6876
+  VAL FairGNN CLS | c_base bAdv=3.917 (3.5%, H=3.93) | c_guided bAdv=3.917 (3.5%, H=3.93)
+====================================================================================================
+Ep 05/6 | Step 0001/40 | loss=0.9293 | base_rec=-0.4598 | guide_rec=-0.4599 (Δ=-0.00007) | KL=0.0000 | KL_base=354.6384 | bAdv=4.00(0.8%,H=3.93) | lr=3.71e-05 | vram=9.4GB
+Ep 05/6 | Step 0005/40 | loss=0.9035 | base_rec=-0.4470 | guide_rec=-0.4470 (Δ=-0.00001) | KL=0.0000 | KL_base=346.8333 | bAdv=3.94(2.3%,H=3.93) | lr=3.43e-05 | vram=9.4GB
+Ep 05/6 | Step 0010/40 | loss=0.9487 | base_rec=-0.4696 | guide_rec=-0.4697 (Δ=-0.00003) | KL=0.0000 | KL_base=344.8882 | bAdv=3.95(3.9%,H=3.94) | lr=3.09e-05 | vram=9.4GB
+Ep 05/6 | Step 0015/40 | loss=0.9185 | base_rec=-0.4544 | guide_rec=-0.4544 (Δ=-0.00005) | KL=0.0000 | KL_base=356.0313 | bAdv=3.94(3.1%,H=3.93) | lr=2.77e-05 | vram=9.4GB
+Ep 05/6 | Step 0020/40 | loss=0.9268 | base_rec=-0.4585 | guide_rec=-0.4585 (Δ=-0.00000) | KL=0.0000 | KL_base=354.9240 | bAdv=3.87(1.6%,H=3.92) | lr=2.46e-05 | vram=9.4GB
+Ep 05/6 | Step 0025/40 | loss=0.9398 | base_rec=-0.4651 | guide_rec=-0.4651 (Δ=+0.00003) | KL=0.0000 | KL_base=349.8397 | bAdv=3.89(3.9%,H=3.91) | lr=2.17e-05 | vram=9.4GB
+Ep 05/6 | Step 0030/40 | loss=0.9293 | base_rec=-0.4600 | guide_rec=-0.4599 (Δ=+0.00006) | KL=0.0000 | KL_base=345.9987 | bAdv=3.88(3.9%,H=3.90) | lr=1.89e-05 | vram=9.4GB
+Ep 05/6 | Step 0035/40 | loss=0.9234 | base_rec=-0.4570 | guide_rec=-0.4569 (Δ=+0.00006) | KL=0.0000 | KL_base=345.7708 | bAdv=3.88(4.7%,H=3.89) | lr=1.64e-05 | vram=9.4GB
+Ep 05/6 | Step 0040/40 | loss=0.9495 | base_rec=-0.4700 | guide_rec=-0.4700 (Δ=+0.00002) | KL=0.0000 | KL_base=344.9137 | bAdv=3.92(9.4%,H=3.89) | lr=1.41e-05 | vram=9.4GB
+/usr/local/lib/python3.13/dist-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[snapshot] Saved /content/runs/count_base_rope_flow_fairgnn_k3/snapshots/snapshot_ep05.png (CLS kNN Batch=2.1%, Cell_Line=6.5%)
+====================================================================================================
+Epoch 05/6 (859.2s, 6.0 cells/s)
+  TRAIN | loss=0.9243 | base_rec=-0.4574 | guide_rec=-0.4574 (Δ=-0.00000) | KL=0.0000 | KL_base=348.9674 | bAdv=3.918 (3.0%, H=3.92)
+  VAL   | loss=0.9223 | base_rec=-0.4564 (r=0.811, nz_mae=0.451) | guide_rec=-0.4565 (r=0.811, Δ=-0.00006) | KL=0.0000 | KL_base=345.8487
+  VAL FairGNN CLS | c_base bAdv=3.890 (3.5%, H=3.90) | c_guided bAdv=3.890 (3.5%, H=3.90)
+====================================================================================================
+Ep 06/6 | Step 0001/40 | loss=0.8988 | base_rec=-0.4446 | guide_rec=-0.4447 (Δ=-0.00002) | KL=0.0000 | KL_base=346.6893 | bAdv=3.94(2.3%,H=3.90) | lr=1.36e-05 | vram=9.4GB
+Ep 06/6 | Step 0005/40 | loss=0.9134 | base_rec=-0.4520 | guide_rec=-0.4520 (Δ=-0.00002) | KL=0.0000 | KL_base=345.7626 | bAdv=3.94(4.7%,H=3.90) | lr=1.20e-05 | vram=9.4GB
+Ep 06/6 | Step 0010/40 | loss=0.8836 | base_rec=-0.4370 | guide_rec=-0.4371 (Δ=-0.00005) | KL=0.0000 | KL_base=346.6995 | bAdv=3.91(5.5%,H=3.90) | lr=1.02e-05 | vram=9.4GB
+Ep 06/6 | Step 0015/40 | loss=0.9306 | base_rec=-0.4605 | guide_rec=-0.4606 (Δ=-0.00008) | KL=0.0000 | KL_base=347.2271 | bAdv=4.00(2.3%,H=3.90) | lr=8.62e-06 | vram=9.4GB

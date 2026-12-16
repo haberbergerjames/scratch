@@ -75,6 +75,7 @@ def main() -> None:
         n_heads=int(saved_args.get("n_heads", 4)),
         keep_fraction=1.0,
         flow_hidden_features=int(saved_args.get("flow_hidden", 256)),
+        flow_type=str(saved_args.get("flow_type", "spline_coupling")),
         decoder_hidden_dim=int(saved_args.get("decoder_hidden", 256)),
         size_factor_dim=int(saved_args.get("size_factor_dim", 32)),
         size_factor_min=0.0,
@@ -203,7 +204,7 @@ def main() -> None:
         f"CountBaseModel Reconstruction: Base vs Guide-Conditioned (Epoch {ckpt_epoch}, N={n_cells:,} held-out cells, K={args.num_samples})\n"
         f"Base mean r={base_r.mean():.3f} (pseudo-bulk r={bulk_r_base:.4f}) | "
         f"Guided mean r={guide_r.mean():.3f} (pseudo-bulk r={bulk_r_guide:.4f}) | "
-        f"Mean ΔLL (Guided - Base)={delta_ll.mean():+.2f}",
+        f"Mean ΔLL (Guided - Base)={delta_ll.mean():+.5f}",
         fontsize=12.5,
         fontweight="bold",
         y=0.98,
@@ -232,18 +233,18 @@ def main() -> None:
     ax = axes[1, 0]
     p1, p99 = np.percentile(np.concatenate([base_ll, guide_ll]), [1, 99])
     bins = np.linspace(p1, p99, 60)
-    ax.hist(base_ll, bins=bins, alpha=0.55, color="#1f77b4", label=f"Base LL (mean={base_ll.mean():.1f})")
-    ax.hist(guide_ll, bins=bins, alpha=0.55, color="#2ca02c", label=f"Guided LL (mean={guide_ll.mean():.1f})")
+    ax.hist(base_ll, bins=bins, alpha=0.55, color="#1f77b4", label=f"Base LL ({base_ll.mean():.4f})")
+    ax.hist(guide_ll, bins=bins, alpha=0.55, color="#2ca02c", label=f"Guided LL ({guide_ll.mean():.4f})")
     ax.legend(framealpha=0.9)
-    ax.set_title("Per-Cell ZIGP Reconstruction Log-Likelihood (Base vs Guided)")
-    ax.set_xlabel("Summed ZIGP Log-Likelihood across 36,518 genes")
+    ax.set_title("Per-Cell Mean ZIGP Reconstruction Log-Likelihood (Base vs Guided)")
+    ax.set_xlabel("Per-Gene Mean ZIGP Log-Likelihood (36,518 genes)")
     ax.set_ylabel("Cell Count")
 
     ax = axes[1, 1]
     dp1, dp99 = np.percentile(delta_ll, [1, 99])
     ax.hist(delta_ll[(delta_ll >= dp1) & (delta_ll <= dp99)], bins=60, color="#9467bd", alpha=0.75)
     ax.axvline(0.0, color="black", linestyle="--", lw=1.2)
-    ax.axvline(delta_ll.mean(), color="red", linestyle="-", lw=1.5, label=f"Mean ΔLL = {delta_ll.mean():+.2f}")
+    ax.axvline(delta_ll.mean(), color="red", linestyle="-", lw=1.5, label=f"Mean ΔLL = {delta_ll.mean():+.5f}")
     frac_pos = float((delta_ll > 0).mean()) * 100.0
     ax.legend(framealpha=0.9)
     ax.set_title(f"Reconstruction Gain: Guided LL - Base LL ({frac_pos:.1f}% cells improved)")
@@ -287,12 +288,14 @@ def main() -> None:
     ax = axes[0, 1]
     if hist:
         eps = [r["epoch"] for r in hist]
-        ax.plot(eps, [r["train_kl"] for r in hist], "o-", color="#d62728", label="Train KL(q || p)")
-        ax.plot(eps, [r["val_kl"] for r in hist], "s--", color="#ff7f0e", label="Val KL(q || p)")
+        ax.plot(eps, [r["train_kl"] for r in hist], "o-", color="#d62728", label="Train KL(q_guided || p_base)")
+        ax.plot(eps, [r["val_kl"] for r in hist], "s--", color="#ff7f0e", label="Val KL(q_guided || p_base)")
+        if "val_kl_base" in hist[0]:
+            ax.plot(eps, [r["val_kl_base"] for r in hist], "^:", color="#9467bd", label="Val KL(p_base || N(0,I))")
         ax.set_xlabel("Epoch")
-        ax.set_ylabel("KL(q(z | c_guided) || p(z | c_base))")
-        ax.set_title("KL Divergence Trajectory Over Epochs")
-        ax.legend(framealpha=0.9)
+        ax.set_ylabel("KL Divergence (nats)")
+        ax.set_title("KL Divergence Trajectories Over Epochs")
+        ax.legend(fontsize=8.5, framealpha=0.9)
     else:
         ax.text(0.5, 0.5, "No metrics.jsonl history", ha="center", va="center")
 

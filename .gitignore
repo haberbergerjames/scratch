@@ -1,0 +1,20 @@
+# Model checkpoints & large binary artifacts
+*.pt
+*.pt.tmp
+*.pth
+*.ckpt
+*.npz
+*.tar.gz
+*.tar.zst
+
+# Trackio SQLite databases & lock files
+**/.trackio/
+*.db
+*.lock
+
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/

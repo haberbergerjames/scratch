@@ -60,8 +60,8 @@ class ZeroInflatedGammaPoissonDecoder(nn.Module):
         h = torch.cat([z, size_factor], dim=-1)
         h = self.network(h)
 
-        zero_logits = self.zero_head(h)
-        mu = F.softplus(self.mean_head(h)) + 1e-6
-        variance = F.softplus(self.variance_head(h)) + 1e-6
+        zero_logits = self.zero_head(h).clamp(-15.0, 15.0)
+        mu = F.softplus(self.mean_head(h)).clamp(1e-5, 1e4)
+        variance = F.softplus(self.variance_head(h)).clamp(1e-4, 1e4)
 
         return zero_logits, mu, variance

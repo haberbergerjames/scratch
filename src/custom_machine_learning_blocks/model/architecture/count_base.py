@@ -77,9 +77,11 @@ class CountBaseOutput:
     base_reconstruction: torch.Tensor
     guide_reconstruction: torch.Tensor
     kl: torch.Tensor
+    kl_base: torch.Tensor
     base_ll_per_cell: torch.Tensor
     guide_ll_per_cell: torch.Tensor
     kl_per_cell: torch.Tensor
+    kl_base_per_cell: torch.Tensor
     c_base: torch.Tensor
     c_guided: torch.Tensor
     z_base: torch.Tensor
@@ -108,6 +110,7 @@ class CountBaseModel(nn.Module):
         n_heads: int = 4,
         keep_fraction: float = 1.0,
         flow_hidden_features: int = 256,
+        flow_type: str = "spline_coupling",
         decoder_hidden_dim: int = 256,
         size_factor_dim: int = 32,
         size_factor_min: float = 0.0,
@@ -141,6 +144,7 @@ class CountBaseModel(nn.Module):
             features=dim,
             context_features=dim,
             hidden_features=flow_hidden_features,
+            flow_type=flow_type,
         )
         self.cls_token = nn.Parameter(torch.zeros(dim))
 
@@ -253,11 +257,12 @@ class CountBaseModel(nn.Module):
         device = c_base.device
 
         def _rsample(context: torch.Tensor) -> torch.Tensor:
-            ctx_f = context.float()
-            eps = torch.randn(B * num_samples, D, device=device, dtype=torch.float32)
-            ctx_rep = ctx_f[:, None, :].expand(-1, num_samples, -1).reshape(B * num_samples, D)
-            z_flat, _ = self.vf.transform.inverse(eps, context=ctx_rep)
-            return z_flat.reshape(B, num_samples, D)
+            with torch.amp.autocast(device.type, enabled=False):
+                ctx_f = F.layer_norm(context.float(), (D,))
+                eps = torch.randn(B * num_samples, D, device=device, dtype=torch.float32)
+                ctx_rep = ctx_f[:, None, :].expand(-1, num_samples, -1).reshape(B * num_samples, D)
+                z_flat, _ = self.vf.transform.inverse(eps, context=ctx_rep)
+                return z_flat.reshape(B, num_samples, D)
 
         return _rsample(c_base), _rsample(c_guided)
 
@@ -267,21 +272,28 @@ class CountBaseModel(nn.Module):
         log_total_counts: torch.Tensor,
         rna_counts: torch.Tensor,
     ) -> torch.Tensor:
-        """Steps 5-7 for a chunk of K_c particles -> [B, K_c] exact ZIGP log-likelihood."""
-        zi_logit, mean, var = self.zigpd(z_chunk.float(), log_total_counts.float())
-        zi_logit = zi_logit.float()
-        mean = mean.float()
-        var = var.float()
+        """Steps 5-7 for a chunk of K_c particles -> [B, K_c] per-gene mean ZIGP log-likelihood.
 
-        likelihood = ZeroInflatedDistribution(
-            gate_logits=zi_logit,
-            base_dist=GammaPoisson(
-                concentration=mean.square() / var,
-                rate=mean / var,
-            ),
-        )
-        counts = rna_counts.float()[:, None, :].expand(-1, z_chunk.shape[1], -1)
-        return likelihood.log_prob(counts).sum(dim=-1)
+        Runs strictly in float32 (autocast disabled) to avoid float16 overflow on T4.
+        """
+        with torch.amp.autocast(z_chunk.device.type, enabled=False):
+            # Soft-bound extreme latent draws ONLY at decoder input (never before compute_kl)
+            z_dec = 20.0 * torch.tanh(z_chunk.float() / 20.0)
+            zi_logit, mean, theta = self.zigpd(z_dec, log_total_counts.float())
+            zi_logit = zi_logit.float().clamp(-15.0, 15.0)
+            mean = mean.float().clamp(1e-5, 1e4)
+            theta = theta.float().clamp(1e-4, 1e4)
+            rate = (theta / mean).clamp(1e-6, 1e6)
+
+            likelihood = ZeroInflatedDistribution(
+                gate_logits=zi_logit,
+                base_dist=GammaPoisson(
+                    concentration=theta,
+                    rate=rate,
+                ),
+            )
+            counts = rna_counts.float()[:, None, :].expand(-1, z_chunk.shape[1], -1)
+            return likelihood.log_prob(counts).mean(dim=-1)
 
     def decode_log_likelihood(
         self,
@@ -323,13 +335,14 @@ class CountBaseModel(nn.Module):
         """Compute Monte Carlo expected reconstructed counts E[X] = mean_k[(1 - pi_k) * mu_k]."""
         B, K, _ = z.shape
         acc = torch.zeros(B, self.n_genes, device=z.device, dtype=torch.float32)
-        for start in range(0, K, max(1, k_chunk_size)):
-            z_c = z[:, start : start + k_chunk_size, :]
-            zi_logit, mean, _ = self.zigpd(z_c.float(), log_total_counts.float())
-            # Pyro ZeroInflatedDistribution: gate = sigmoid(gate_logits) is zero-inflation probability
-            gate = torch.sigmoid(zi_logit.float())
-            expected_c = (1.0 - gate) * mean.float()
-            acc += expected_c.sum(dim=1)
+        with torch.amp.autocast(z.device.type, enabled=False):
+            for start in range(0, K, max(1, k_chunk_size)):
+                z_c = 20.0 * torch.tanh(z[:, start : start + k_chunk_size, :].float() / 20.0)
+                zi_logit, mean, _ = self.zigpd(z_c, log_total_counts.float())
+                # Pyro ZeroInflatedDistribution: gate = sigmoid(gate_logits) is zero-inflation probability
+                gate = torch.sigmoid(zi_logit.float())
+                expected_c = (1.0 - gate) * mean.float()
+                acc += expected_c.sum(dim=1)
         return acc / float(K)
 
     def compute_kl(
@@ -338,18 +351,49 @@ class CountBaseModel(nn.Module):
         c_guided: torch.Tensor,
         c_base: torch.Tensor,
     ) -> tuple[torch.Tensor, torch.Tensor]:
-        """Steps 8-9: Monte Carlo KL(q(z | c_guided) || p(z | c_base))."""
-        B, K, _ = z_guided.shape
-        z_flat = z_guided.float().reshape(B * K, -1)
-        c_guided_flat = c_guided.float()[:, None, :].expand(-1, K, -1).reshape(B * K, -1)
-        c_base_flat = c_base.float()[:, None, :].expand(-1, K, -1).reshape(B * K, -1)
+        """Steps 8-9: Unbiased, pointwise non-negative Schulman k3 KL(q(z | c_guided) || p(z | c_base)).
 
-        log_q = self.vf.flow.log_prob(z_flat, context=c_guided_flat).reshape(B, K)
-        log_p = self.vf.flow.log_prob(z_flat, context=c_base_flat).reshape(B, K)
+        k3 = (r - 1) - log(r) = expm1(log_p - log_q) - (log_p - log_q) >= 0 pointwise.
+        Only the upper bound is clamped (expm1(x) is bounded in [-1, 0] for all x < 0),
+        so gradients stay live even for large positive KL.
+        """
+        B, K, D = z_guided.shape
+        with torch.amp.autocast(z_guided.device.type, enabled=False):
+            z_flat = z_guided.float().reshape(B * K, -1)
+            c_guided_n = F.layer_norm(c_guided.float(), (D,))
+            c_base_n = F.layer_norm(c_base.float(), (D,))
+            c_guided_flat = c_guided_n[:, None, :].expand(-1, K, -1).reshape(B * K, -1)
+            c_base_flat = c_base_n[:, None, :].expand(-1, K, -1).reshape(B * K, -1)
 
-        kl_per_cell = (log_q - log_p).mean(dim=-1)
-        kl = (log_q - log_p).mean()
-        return kl, kl_per_cell
+            log_q = self.vf.flow.log_prob(z_flat, context=c_guided_flat).reshape(B, K)
+            log_p = self.vf.flow.log_prob(z_flat, context=c_base_flat).reshape(B, K)
+
+            log_ratio = (log_p - log_q).clamp(max=15.0)
+            kl_k3 = torch.expm1(log_ratio) - log_ratio
+            kl_per_cell = kl_k3.mean(dim=-1)
+            kl = kl_k3.mean()
+            return kl, kl_per_cell
+
+    def compute_base_kl(
+        self,
+        z_base: torch.Tensor,
+        c_base: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Standard-VAE KL(p(z | c_base) || N(0, I_D)) using pointwise non-negative Schulman k3."""
+        B, K, D = z_base.shape
+        with torch.amp.autocast(z_base.device.type, enabled=False):
+            z_flat = z_base.float().reshape(B * K, -1)
+            c_base_n = F.layer_norm(c_base.float(), (D,))
+            c_base_flat = c_base_n[:, None, :].expand(-1, K, -1).reshape(B * K, -1)
+
+            log_p_base = self.vf.flow.log_prob(z_flat, context=c_base_flat).reshape(B, K)
+            log_prior = self.vf.base_distribution.log_prob(z_flat).reshape(B, K)
+
+            log_ratio = (log_prior - log_p_base).clamp(max=15.0)
+            kl_k3 = torch.expm1(log_ratio) - log_ratio
+            kl_base_per_cell = kl_k3.mean(dim=-1)
+            kl_base = kl_k3.mean()
+            return kl_base, kl_base_per_cell
 
     def forward(
         self,
@@ -363,7 +407,7 @@ class CountBaseModel(nn.Module):
         num_samples: int = 100,
         k_chunk_size: int = 25,
     ) -> CountBaseOutput:
-        """Full forward pass implementing Steps 1-10 of `count-base-model.ipynb`."""
+        """Full forward pass: per-gene mean ZIGP reconstruction + KL(q_guided || p_base) + KL(p_base || N(0, I))."""
         base_tokens, base_magnitude, guided_tokens, guided_magnitude = (
             self.build_tokens_from_indices(
                 gene_indices=gene_indices,
@@ -384,6 +428,26 @@ class CountBaseModel(nn.Module):
             num_samples=num_samples,
         )
 
+        # Guard against rare autoregressive inverse non-finite particle before Pyro GammaPoisson validation
+        if not (torch.isfinite(z_base).all() and torch.isfinite(z_guided).all()):
+            nan_scalar = z_base.new_tensor(float("nan"))
+            nan_vec = z_base.new_full((z_base.shape[0],), float("nan"))
+            return CountBaseOutput(
+                loss=nan_scalar,
+                base_reconstruction=nan_scalar,
+                guide_reconstruction=nan_scalar,
+                kl=nan_scalar,
+                kl_base=nan_scalar,
+                base_ll_per_cell=nan_vec,
+                guide_ll_per_cell=nan_vec,
+                kl_per_cell=nan_vec,
+                kl_base_per_cell=nan_vec,
+                c_base=c_base,
+                c_guided=c_guided,
+                z_base=z_base,
+                z_guided=z_guided,
+            )
+
         base_ll = self.decode_log_likelihood(
             z_base, log_total_counts, rna_counts, k_chunk_size=k_chunk_size
         )
@@ -394,17 +458,27 @@ class CountBaseModel(nn.Module):
         base_reconstruction = base_ll.mean()
         guide_reconstruction = guide_ll.mean()
         kl, kl_per_cell = self.compute_kl(z_guided, c_guided, c_base)
+        kl_base, kl_base_per_cell = self.compute_base_kl(z_base, c_base)
 
-        loss = -base_reconstruction - guide_reconstruction + kl
+        # Exact ELBO divided uniformly by n_genes (beta=1.0, exact same optimum as summed ELBO)
+        inv_g = 1.0 / float(self.n_genes)
+        loss = (
+            -base_reconstruction
+            - guide_reconstruction
+            + (kl * inv_g)
+            + (kl_base * inv_g)
+        )
 
         return CountBaseOutput(
             loss=loss,
             base_reconstruction=base_reconstruction,
             guide_reconstruction=guide_reconstruction,
             kl=kl,
+            kl_base=kl_base,
             base_ll_per_cell=base_ll.mean(dim=-1),
             guide_ll_per_cell=guide_ll.mean(dim=-1),
             kl_per_cell=kl_per_cell,
+            kl_base_per_cell=kl_base_per_cell,
             c_base=c_base,
             c_guided=c_guided,
             z_base=z_base,

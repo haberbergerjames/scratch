@@ -18,6 +18,7 @@ Adds:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import Future, ThreadPoolExecutor
 import json
 import math
 import os
@@ -72,6 +73,10 @@ class SparseCSRCountBaseDataset:
         self.n_guides = int(self.guide_labels.max()) + 1
         self.n_batches = int(self.batch_labels.max()) + 1
         self.n_cell_lines = int(self.cell_line_labels.max()) + 1
+
+        # Precompute per-gene detection rate once for gene-embedding UMAP coloring
+        gene_nnz = np.bincount(self.indices, minlength=self.n_genes).astype(np.float64)
+        self.gene_det_rate = (gene_nnz / max(float(len(self.indptr) - 1), 1.0)).astype(np.float32)
 
         self.train_idx = np.flatnonzero(self.splits == 0).astype(np.int64)
         self.val_idx = np.flatnonzero(self.splits == 1).astype(np.int64)
@@ -284,11 +289,11 @@ def save_periodic_snapshot(
     ax = axes[1, 0]
     p1, p99 = np.percentile(np.concatenate([base_ll, guide_ll]), [1, 99])
     bins = np.linspace(p1, p99, 50) if p99 > p1 else 30
-    ax.hist(base_ll, bins=bins, alpha=0.55, color="#1f77b4", label=f"Base LL ({base_ll.mean():.1f})")
-    ax.hist(guide_ll, bins=bins, alpha=0.55, color="#2ca02c", label=f"Guided LL ({guide_ll.mean():.1f})")
+    ax.hist(base_ll, bins=bins, alpha=0.55, color="#1f77b4", label=f"Base LL ({base_ll.mean():.4f})")
+    ax.hist(guide_ll, bins=bins, alpha=0.55, color="#2ca02c", label=f"Guided LL ({guide_ll.mean():.4f})")
     ax.legend(framealpha=0.9)
-    ax.set_title("Base vs Guide-Conditioned Reconstruction Log-Likelihood")
-    ax.set_xlabel("Summed ZIGP Log-Likelihood")
+    ax.set_title("Base vs Guide-Conditioned Per-Gene Mean Log-Likelihood")
+    ax.set_xlabel("Per-Gene Mean ZIGP Log-Likelihood")
 
     ax = axes[1, 1]
     kp1, kp99 = np.percentile(kl_vals, [1, 99])
@@ -309,6 +314,103 @@ def save_periodic_snapshot(
     plt.close(fig)
     print(f"[snapshot] Saved {snap_path} (CLS kNN Batch={knn_bt*100:.1f}%, Cell_Line={knn_cl*100:.1f}%)", flush=True)
     return snap_path, {"cls_knn_batch_base": knn_bt, "cls_knn_cell_line_base": knn_cl}
+
+
+def save_gene_guide_embedding_umap(
+    *,
+    step: int,
+    epoch: int,
+    out_dir: Path,
+    gene_emb: np.ndarray,
+    guide_emb: np.ndarray,
+    gene_det_rate: np.ndarray,
+) -> tuple[int, Path | None]:
+    """Plot UMAP of all gene & guide embeddings using full parallelism (no random_state seed)."""
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        import umap as umap_lib
+    except Exception as exc:
+        print(f"[embed_umap] Skipping (missing dependency: {exc})", flush=True)
+        return step, None
+
+    t0 = time.perf_counter()
+    # Intentionally omit random_state so umap-learn runs with full multi-core parallelism (n_jobs=-1)
+    gene_2d = umap_lib.UMAP(
+        n_neighbors=15,
+        min_dist=0.3,
+        metric="cosine",
+        n_jobs=-1,
+        low_memory=True,
+    ).fit_transform(gene_emb)
+    guide_2d = umap_lib.UMAP(
+        n_neighbors=15,
+        min_dist=0.3,
+        metric="cosine",
+        n_jobs=-1,
+        low_memory=True,
+    ).fit_transform(guide_emb)
+
+    gene_norms = np.linalg.norm(gene_emb, axis=1)
+    guide_norms = np.linalg.norm(guide_emb, axis=1)
+
+    umap_dir = out_dir / "embed_umaps"
+    umap_dir.mkdir(parents=True, exist_ok=True)
+    png_path = umap_dir / f"embed_umap_step{step:05d}.png"
+
+    fig, axes = plt.subplots(1, 2, figsize=(15, 6.5), dpi=160)
+    fig.suptitle(
+        f"Gene & Guide Embedding UMAPs — Ep {epoch:02d}, Step {step} "
+        f"(Gene norm={gene_norms.mean():.3f}±{gene_norms.std():.3f} | Guide norm={guide_norms.mean():.3f}±{guide_norms.std():.3f})",
+        fontsize=12,
+        fontweight="bold",
+        y=0.98,
+    )
+
+    order_g = np.argsort(gene_det_rate)
+    ax = axes[0]
+    sc1 = ax.scatter(
+        gene_2d[order_g, 0],
+        gene_2d[order_g, 1],
+        c=np.log10(gene_det_rate[order_g] + 1e-5),
+        cmap="viridis",
+        s=1.8,
+        alpha=0.65,
+        linewidths=0,
+    )
+    cb1 = fig.colorbar(sc1, ax=ax, fraction=0.046, pad=0.04)
+    cb1.set_label("log10(Detection Rate + 1e-5)")
+    ax.set_title(f"Gene Embeddings ({len(gene_emb):,} genes, 128D -> UMAP cosine)")
+    ax.set_xlabel("UMAP-1")
+    ax.set_ylabel("UMAP-2")
+
+    order_gd = np.argsort(guide_norms)
+    ax = axes[1]
+    sc2 = ax.scatter(
+        guide_2d[order_gd, 0],
+        guide_2d[order_gd, 1],
+        c=guide_norms[order_gd],
+        cmap="magma",
+        s=4.0,
+        alpha=0.7,
+        linewidths=0,
+    )
+    cb2 = fig.colorbar(sc2, ax=ax, fraction=0.046, pad=0.04)
+    cb2.set_label("Embedding L2 Norm")
+    ax.set_title(f"Guide Embeddings ({len(guide_emb):,} guides, 128D -> UMAP cosine)")
+    ax.set_xlabel("UMAP-1")
+    ax.set_ylabel("UMAP-2")
+
+    for ax_i in axes.flat:
+        ax_i.spines["top"].set_visible(False)
+        ax_i.spines["right"].set_visible(False)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.93])
+    fig.savefig(png_path, dpi=160)
+    plt.close(fig)
+    print(f"[embed_umap] Saved {png_path} in {time.perf_counter() - t0:.1f}s", flush=True)
+    return step, png_path
 
 
 @torch.no_grad()
@@ -334,7 +436,7 @@ def evaluate(
     else:
         eval_ids = split_indices
 
-    tot_loss = tot_base_rec = tot_guide_rec = tot_kl = 0.0
+    tot_loss = tot_base_rec = tot_guide_rec = tot_kl = tot_kl_base = 0.0
     tot_base_r = tot_guide_r = tot_base_mae = tot_guide_mae = 0.0
     tot_adv_loss_base = tot_adv_loss_guided = 0.0
     tot_adv_ent_base = tot_adv_ent_guided = 0.0
@@ -401,6 +503,7 @@ def evaluate(
         tot_base_rec += float(out.base_reconstruction.item()) * n
         tot_guide_rec += float(out.guide_reconstruction.item()) * n
         tot_kl += float(out.kl.item()) * n
+        tot_kl_base += float(out.kl_base.item()) * n
         tot_base_r += base_r * n
         tot_guide_r += guide_r * n
         tot_base_mae += base_mae * n
@@ -430,6 +533,7 @@ def evaluate(
         "guide_reconstruction": guide_rec,
         "delta_reconstruction": guide_rec - base_rec,
         "kl": tot_kl / d,
+        "kl_base": tot_kl_base / d,
         "base_pearson": tot_base_r / d,
         "guide_pearson": tot_guide_r / d,
         "base_nz_mae": tot_base_mae / d,
@@ -466,11 +570,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--num-samples", type=int, default=100, help="K Monte Carlo particles (notebook K=100)")
     p.add_argument("--k-chunk-size", type=int, default=25, help="Chunk K particles in decoder to save VRAM")
     p.add_argument("--max-gene-tokens", type=int, default=1536, help="Randomly masked gene token budget per cell")
-    p.add_argument("--gene-keep-prob", type=float, default=0.75, help="Random token retention probability for expressed genes")
+    p.add_argument("--gene-keep-prob", type=float, default=0.80, help="Random token retention probability (~20%% masking)")
     p.add_argument("--dim", type=int, default=128)
     p.add_argument("--n-layers", type=int, default=6)
     p.add_argument("--n-heads", type=int, default=4)
     p.add_argument("--flow-hidden", type=int, default=256)
+    p.add_argument("--flow-type", type=str, choices=("spline_coupling", "maf"), default="spline_coupling")
     p.add_argument("--decoder-hidden", type=int, default=256)
     p.add_argument("--size-factor-dim", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-4)
@@ -479,13 +584,14 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--warmup-epochs", type=float, default=1.0)
     p.add_argument("--weight-decay", type=float, default=1e-2)
     p.add_argument("--adv-mode", type=str, choices=("maxent", "grl"), default="maxent")
-    p.add_argument("--lambda-adv", type=float, default=250.0, help="Weight on FairGNN CLS batch invariance term")
+    p.add_argument("--lambda-adv", type=float, default=0.5, help="Weight on FairGNN CLS batch invariance term (O(1) scale)")
     p.add_argument("--adv-warmup-epochs", type=float, default=1.0)
     p.add_argument("--grad-checkpoint", action="store_true")
     p.add_argument("--no-amp", action="store_true")
     p.add_argument("--log-every", type=int, default=1)
     p.add_argument("--print-every", type=int, default=10)
-    p.add_argument("--plot-every", type=int, default=2, help="Generate periodic UMAP+KL snapshot every N epochs (plus Ep 1 & final)")
+    p.add_argument("--plot-every", type=int, default=2, help="Generate periodic CLS UMAP+KL snapshot every N epochs")
+    p.add_argument("--embed-umap-every", type=int, default=10, help="Plot gene & guide embedding UMAP every N batches (0=off)")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--trackio-project", type=str, default="count-base-model")
     p.add_argument("--run-name", type=str, default="count_base_rope_flow_fairgnn")
@@ -544,6 +650,7 @@ def main() -> None:
         n_heads=args.n_heads,
         keep_fraction=1.0,  # Random token masking is applied cleanly per cell with shared base/guided mask
         flow_hidden_features=args.flow_hidden,
+        flow_type=args.flow_type,
         decoder_hidden_dim=args.decoder_hidden,
         size_factor_dim=args.size_factor_dim,
         size_factor_min=0.0,
@@ -627,12 +734,41 @@ def main() -> None:
     global_step = 0
     train_start = time.perf_counter()
 
+    # Background single-worker pool for non-blocking gene & guide embedding UMAPs every N batches
+    umap_pool = ThreadPoolExecutor(max_workers=1)
+    pending_embed_umap: Future | None = None
+
+    def _flush_embed_umap(wait: bool = False) -> None:
+        nonlocal pending_embed_umap
+        if pending_embed_umap is None:
+            return
+        if not wait and not pending_embed_umap.done():
+            return
+        try:
+            snap_step, png_path = pending_embed_umap.result()
+            if png_path is not None and trackio_mod is not None and hasattr(trackio_mod, "Image"):
+                try:
+                    trackio_mod.log(
+                        {
+                            "viz/gene_guide_embedding_umap": trackio_mod.Image(
+                                str(png_path),
+                                caption=f"Gene & Guide Embeddings UMAP (step {snap_step})",
+                            )
+                        },
+                        step=snap_step,
+                    )
+                except Exception:
+                    pass
+        except Exception as exc:
+            print(f"[embed_umap] Warning: background UMAP failed ({exc})", flush=True)
+        pending_embed_umap = None
+
     for epoch in range(1, args.epochs + 1):
         model.train()
         rng = np.random.default_rng(args.seed + epoch)
         ep_t0 = time.perf_counter()
 
-        ep_loss = ep_base_rec = ep_guide_rec = ep_kl = 0.0
+        ep_loss = ep_base_rec = ep_guide_rec = ep_kl = ep_kl_base = 0.0
         ep_adv_loss = ep_adv_ent = ep_conf_kl = 0.0
         ep_adv_hits = ep_n = 0
 
@@ -672,9 +808,10 @@ def main() -> None:
                 else args.lambda_adv
             )
 
-            s_loss = s_base_rec = s_guide_rec = s_kl = 0.0
+            s_loss = s_base_rec = s_guide_rec = s_kl = s_kl_base = 0.0
             s_adv_loss = s_adv_ent = s_conf_kl = 0.0
             s_adv_hits = 0
+            step_nonfinite = False
 
             for mb in microbatches:
                 mb_n = len(mb["batch_ids"])
@@ -688,7 +825,7 @@ def main() -> None:
                 log_total_counts = mb["log_total_counts"].to(device, non_blocking=True)
                 batch_ids = mb["batch_ids"].to(device, non_blocking=True)
 
-                # 1. Forward CountBaseModel (exact notebook objective)
+                # 1. Forward CountBaseModel (log-compressed per-gene ZIGP + k3 KL)
                 with torch.amp.autocast(device.type, dtype=amp_dtype, enabled=use_amp):
                     out = model(
                         gene_indices=gene_indices,
@@ -700,6 +837,10 @@ def main() -> None:
                         num_samples=args.num_samples,
                         k_chunk_size=args.k_chunk_size,
                     )
+
+                if not (torch.isfinite(out.loss) and torch.isfinite(out.kl) and torch.isfinite(out.kl_base)):
+                    step_nonfinite = True
+                    break
 
                 # 2. FairGNN batch adversary update (on detached CLS: c_base & c_guided)
                 adv_logits_b_det = model.batch_adv_head(out.c_base.detach().float())
@@ -750,23 +891,37 @@ def main() -> None:
                 s_base_rec += float(out.base_reconstruction.item()) * mb_n
                 s_guide_rec += float(out.guide_reconstruction.item()) * mb_n
                 s_kl += float(out.kl.item()) * mb_n
+                s_kl_base += float(out.kl_base.item()) * mb_n
                 s_adv_loss += float(adv_loss.item()) * mb_n
                 s_adv_ent += float(b_adv_ent.item()) * mb_n
                 s_conf_kl += float(b_conf_kl.item()) * mb_n
                 s_adv_hits += 0.5 * (hits_b + hits_g)
 
-            # Separate gradient clipping & steps so 30,000-scale NLL never starves batch_adv_head
-            torch.nn.utils.clip_grad_norm_(adv_params, max_norm=1.0)
-            adv_optimizer.step()
+            if step_nonfinite:
+                print(f"[warn] Ep {epoch:02d} Step {step:04d}: non-finite forward loss -> skipping optimizer step", flush=True)
+                optimizer.zero_grad(set_to_none=True)
+                adv_optimizer.zero_grad(set_to_none=True)
+                continue
+
+            # Separate gradient clipping & finite-grad guard so one freak batch can never poison weights
+            adv_norm = torch.nn.utils.clip_grad_norm_(adv_params, max_norm=1.0)
+            if torch.isfinite(adv_norm):
+                adv_optimizer.step()
 
             if scaler.is_enabled():
                 scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(main_params, max_norm=1.0)
-                scaler.step(optimizer)
+                main_norm = torch.nn.utils.clip_grad_norm_(main_params, max_norm=1.0)
+                if torch.isfinite(main_norm):
+                    scaler.step(optimizer)
+                else:
+                    print(f"[warn] Ep {epoch:02d} Step {step:04d}: non-finite grad norm -> skipping step", flush=True)
                 scaler.update()
             else:
-                torch.nn.utils.clip_grad_norm_(main_params, max_norm=1.0)
-                optimizer.step()
+                main_norm = torch.nn.utils.clip_grad_norm_(main_params, max_norm=1.0)
+                if torch.isfinite(main_norm):
+                    optimizer.step()
+                else:
+                    print(f"[warn] Ep {epoch:02d} Step {step:04d}: non-finite grad norm -> skipping step", flush=True)
 
             scheduler.step()
             global_step += 1
@@ -775,6 +930,7 @@ def main() -> None:
             ep_base_rec += s_base_rec
             ep_guide_rec += s_guide_rec
             ep_kl += s_kl
+            ep_kl_base += s_kl_base
             ep_adv_loss += s_adv_loss
             ep_adv_ent += s_adv_ent
             ep_conf_kl += s_conf_kl
@@ -796,6 +952,7 @@ def main() -> None:
                     "guide_reconstruction": b_guide,
                     "delta_reconstruction": b_guide - b_base,
                     "kl": s_kl / batch_n,
+                    "kl_base": s_kl_base / batch_n,
                     "batch_adv_loss": s_adv_loss / batch_n,
                     "batch_adv_top1_acc": s_adv_hits / batch_n,
                     "batch_adv_entropy": s_adv_ent / batch_n,
@@ -804,18 +961,40 @@ def main() -> None:
                     "lr": lr_now,
                     "peak_vram_gb": peak_gb,
                 }
+                inv_g = 1.0 / float(dataset.n_genes)
                 if step % args.print_every == 0 or step == 1 or (args.smoke_test and step == 3):
                     print(
                         f"Ep {epoch:02d}/{args.epochs} | Step {step:04d}/{steps_per_epoch} | "
-                        f"loss={step_metrics['loss']:.1f} | "
-                        f"base_rec={b_base:.1f} | guide_rec={b_guide:.1f} (Δ={b_guide - b_base:+.1f}) | "
-                        f"KL={step_metrics['kl']:.3f} | "
+                        f"loss={step_metrics['loss']:.4f} | "
+                        f"base_rec={b_base:.4f} | guide_rec={b_guide:.4f} (Δ={b_guide - b_base:+.5f}) | "
+                        f"kl/G={step_metrics['kl']*inv_g:.5f} (raw={step_metrics['kl']:.2f}) | "
+                        f"kl_b/G={step_metrics['kl_base']*inv_g:.5f} (raw={step_metrics['kl_base']:.1f}) | "
                         f"bAdv={step_metrics['batch_adv_loss']:.2f}({step_metrics['batch_adv_top1_acc']*100:.1f}%,H={step_metrics['batch_adv_entropy']:.2f}) | "
                         f"lr={lr_now:.2e} | vram={peak_gb:.1f}GB",
                         flush=True,
                     )
                 if trackio_mod is not None:
                     trackio_mod.log({f"train_step/{k}": v for k, v in step_metrics.items()}, step=global_step)
+
+            # Check if a background gene/guide embedding UMAP finished and log it safely on the main thread
+            _flush_embed_umap(wait=False)
+            if (
+                not args.smoke_test
+                and args.embed_umap_every > 0
+                and (global_step == 1 or global_step % args.embed_umap_every == 0)
+                and pending_embed_umap is None
+            ):
+                gene_w = model.gene_embedding_bag.embedding_bag.weight[1 : dataset.n_genes + 1].detach().float().cpu().numpy().copy()
+                guide_w = model.guide_embedding_bag.embedding_bag.weight[1 : dataset.n_guides + 1].detach().float().cpu().numpy().copy()
+                pending_embed_umap = umap_pool.submit(
+                    save_gene_guide_embedding_umap,
+                    step=global_step,
+                    epoch=epoch,
+                    out_dir=args.out_dir,
+                    gene_emb=gene_w,
+                    guide_emb=guide_w,
+                    gene_det_rate=dataset.gene_det_rate,
+                )
 
             if args.smoke_test and step >= 3:
                 break
@@ -867,6 +1046,7 @@ def main() -> None:
             "train_guide_reconstruction": tr_guide,
             "train_delta_reconstruction": tr_guide - tr_base,
             "train_kl": ep_kl / max(ep_n, 1),
+            "train_kl_base": ep_kl_base / max(ep_n, 1),
             "train_batch_adv_loss": ep_adv_loss / max(ep_n, 1),
             "train_batch_adv_top1_acc": ep_adv_hits / max(ep_n, 1),
             "train_batch_adv_entropy": ep_adv_ent / max(ep_n, 1),
@@ -887,16 +1067,19 @@ def main() -> None:
                     pass
             trackio_mod.log(log_dict, step=global_step)
 
+        inv_g = 1.0 / float(dataset.n_genes)
         print(
             f"{'=' * 100}\n"
             f"Epoch {epoch:02d}/{args.epochs} ({ep_time:.1f}s, {row['samples_per_sec']:.1f} cells/s)\n"
-            f"  TRAIN | loss={row['train_loss']:.1f} | base_rec={tr_base:.1f} | guide_rec={tr_guide:.1f} "
-            f"(Δ={tr_guide - tr_base:+.1f}) | KL={row['train_kl']:.3f} | "
+            f"  TRAIN | loss={row['train_loss']:.4f} | base_rec={tr_base:.4f} | guide_rec={tr_guide:.4f} "
+            f"(Δ={tr_guide - tr_base:+.5f}) | kl/G={row['train_kl']*inv_g:.5f} ({row['train_kl']:.2f}) | "
+            f"kl_b/G={row['train_kl_base']*inv_g:.5f} ({row['train_kl_base']:.1f}) | "
             f"bAdv={row['train_batch_adv_loss']:.3f} ({row['train_batch_adv_top1_acc']*100:.1f}%, H={row['train_batch_adv_entropy']:.2f})\n"
-            f"  VAL   | loss={val_metrics['loss']:.1f} | base_rec={val_metrics['base_reconstruction']:.1f} "
+            f"  VAL   | loss={val_metrics['loss']:.4f} | base_rec={val_metrics['base_reconstruction']:.4f} "
             f"(r={val_metrics['base_pearson']:.3f}, nz_mae={val_metrics['base_nz_mae']:.3f}) | "
-            f"guide_rec={val_metrics['guide_reconstruction']:.1f} (r={val_metrics['guide_pearson']:.3f}, "
-            f"Δ={val_metrics['delta_reconstruction']:+.1f}) | KL={val_metrics['kl']:.3f}\n"
+            f"guide_rec={val_metrics['guide_reconstruction']:.4f} (r={val_metrics['guide_pearson']:.3f}, "
+            f"Δ={val_metrics['delta_reconstruction']:+.5f}) | kl/G={val_metrics['kl']*inv_g:.5f} ({val_metrics['kl']:.2f}) | "
+            f"kl_b/G={val_metrics['kl_base']*inv_g:.5f} ({val_metrics['kl_base']:.1f})\n"
             f"  VAL FairGNN CLS | c_base bAdv={val_metrics['batch_adv_loss_base']:.3f} "
             f"({val_metrics['batch_adv_top1_base']*100:.1f}%, H={val_metrics['batch_adv_entropy_base']:.2f}) | "
             f"c_guided bAdv={val_metrics['batch_adv_loss_guided']:.3f} "
@@ -921,6 +1104,9 @@ def main() -> None:
         if args.smoke_test:
             print("Smoke test passed!", flush=True)
             break
+
+    _flush_embed_umap(wait=True)
+    umap_pool.shutdown(wait=True)
 
     summary = {
         "run_name": args.run_name,
