@@ -337,17 +337,18 @@ def save_gene_guide_embedding_umap(
 
     t0 = time.perf_counter()
     # Intentionally omit random_state so umap-learn runs with full multi-core parallelism (n_jobs=-1)
+    # Use Euclidean metric so embedding norm (learned signal vs near-origin unupdated genes/guides) is preserved
     gene_2d = umap_lib.UMAP(
         n_neighbors=15,
         min_dist=0.3,
-        metric="cosine",
+        metric="euclidean",
         n_jobs=-1,
         low_memory=True,
     ).fit_transform(gene_emb)
     guide_2d = umap_lib.UMAP(
         n_neighbors=15,
         min_dist=0.3,
-        metric="cosine",
+        metric="euclidean",
         n_jobs=-1,
         low_memory=True,
     ).fit_transform(guide_emb)
